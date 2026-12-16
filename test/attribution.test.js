@@ -4,41 +4,11 @@ const { readFileSync } = require('node:fs');
 const path = require('node:path');
 
 const api = require('../src/attribution.js');
-const journeys = require('./journeys.js');
-
-// Konfiguracja wczytana z pliku, który wkleja się do GTM — testy sprawdzają realne ustawienia, nie kopię.
-function loadConfig() {
-  const src = readFileSync(path.join(__dirname, '..', 'gtm', '00-variable-config.js'), 'utf8');
-  return new Function(`return (${src})`)()();
-}
+const { loadConfig } = require('./harness');
 
 const cfg = loadConfig();
 const T0 = 1800000000;
 const DAY = 86400;
-
-function simulate(journey) {
-  let cookie = '';
-  for (const step of journey.steps) {
-    const touch = api.classifyLanding(step, cfg);
-    if (!touch) continue;
-    const pathNow = api.appendTouch(api.parsePath(cookie), touch.token, T0 + step.day * DAY, cfg);
-    cookie = api.serializePath(pathNow);
-  }
-  const finalPath = api.parsePath(cookie);
-  return {
-    cookie: finalPath.map((tp) => tp.t).join('|'),
-    decision: api.decideWinner(finalPath, T0 + journey.buyDay * DAY, cfg)
-  };
-}
-
-for (const j of journeys) {
-  test(`ścieżka ${j.id}: ${j.title}`, () => {
-    const { cookie, decision } = simulate(j);
-    assert.equal(cookie, j.cookie);
-    assert.equal(decision.winner, j.winner);
-    assert.equal(decision.reason, j.reason);
-  });
-}
 
 test('utm_source ma pierwszeństwo przed gclid', () => {
   const t = api.classifyLanding({ search: '?gclid=1&utm_source=partner_b', referrer: '' }, cfg);
@@ -129,14 +99,4 @@ test('clearPathOnPurchase działa per partner', () => {
       { affAttribution: api }, doc, { protocol: 'https:' }, partnerCfg);
     assert.equal(writes.some((w) => w.startsWith('_aff_path=; Max-Age=0')), clear);
   }
-});
-
-test('symulacja: każdy partner z configu daje trzy oczekiwane decyzje', () => {
-  const rows = require('../simulation/simulate.js').buildRows();
-  const expected = Object.keys(cfg.partners).flatMap((id) => [
-    `${id} ${id} partner_last_click`,
-    `${id} none partner_window_expired`,
-    `${id} none non_partner_last_click`
-  ]);
-  assert.deepEqual(rows.map((r) => `${r.partner} ${r.aff_winner} ${r.aff_reason}`), expected);
 });
