@@ -1,5 +1,6 @@
+// Po co: jedyne miejsce ustawień mechanizmu: partnerzy, okna atrybucji, domena sklepu, adresy i hosty do pominięcia.
+// Wartości są przykładowe, podmień domenę i listę partnerów na swoje.
 // GTM → Zmienna typu „Niestandardowy kod JavaScript”, nazwa: `AFF 00 - config`.
-// Jedyne miejsce konfiguracji mechanizmu. Wartości przykładowe — podmień domenę i listę partnerów.
 function () {
   return {
     // ============================================================================================
