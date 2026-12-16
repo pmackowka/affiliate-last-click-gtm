@@ -41,7 +41,7 @@ function () {
       '(^|\\.)santander\\.pl$', '(^|\\.)ingbank\\.pl$', '(^|\\.)bankmillennium\\.pl$',
       '(^|\\.)credit-agricole\\.pl$', '(^|\\.)inteligo\\.pl$', '(^|\\.)getinbank\\.pl$',
       // poczta webowa (kliknięcie w link z maila transakcyjnego)
-      '^mail\\.google\\.com$', '^poczta\\.(onet|wp|interia|o2)\\.pl$', '^outlook\\.live\\.com$',
+      '^mail\\.google\\.com$', '^poczta\\.(onet|wp|interia|o2)\\.pl$', '^outlook\\.live\\.com$', '^outlook\\.(office\\.com|office365\\.com|cloud\\.microsoft)$',
       // aplikacje pocztowe na Androidzie (referrer android-app://…)
       '^com\\.google\\.android\\.gm$', '^com\\.microsoft\\.office\\.outlook$'
     ],
