@@ -116,7 +116,7 @@ sequenceDiagram
     alt to zamówienie było już zgłoszone
         T->>T: nikt, reason duplicate_transaction<br/>[porównanie z _aff_tx]
     else nowe zamówienie
-        T->>T: od końca: ostatni partner, w swoim oknie? → partner_b
+        T->>T: ostatnie źródło, bez organic: czy to partner<br/>w swoim oknie atrybucji? → tak, partner_b
         T->>C: zapisz ID zamówienia w _aff_tx
     end
     T->>W: push aff_decision (winner, reason, touch, path)
