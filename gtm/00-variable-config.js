@@ -15,7 +15,7 @@ function () {
 
     ownHosts: ['example-shop.pl'], // domeny sklepu (z subdomenami): przejście z nich to ruch wewnętrzny, nie nowe źródło
 
-    cookieDomain: '', // po to, żeby zapisać cookie na domenie głównej: '.example-shop.pl' = widać je na www, m., checkout.; puste = tylko na subdomenie, która je zapisała
+    cookieDomain: '', // puste = domena główna wykryje się sama i cookie widać na www, m., checkout.; wpisz '.example-shop.pl' tylko, gdy chcesz ją wymusić
 
     noCapturePaths: ['^/(koszyk|checkout|zamowienie|platnosc|payment)(/|$)', '^/dziekujemy(/|$)'],
 
