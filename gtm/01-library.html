@@ -2,13 +2,12 @@
   GTM → Tag „Niestandardowy kod HTML”, nazwa: `AFF 01 - library`.
   Wyzwalacz: `AFF 01 - Initialization` (Inicjowanie — wszystkie strony).
   Ustawienia zgody: bez dodatkowej zgody — tag tylko definiuje funkcje, niczego nie zapisuje ani nie czyta.
-  PLIK GENEROWANY przez `npm run build` z src/attribution.js — nie edytuj ręcznie.
 -->
 <script>
 /*
  * Atrybucja last click dla partnerów rozliczanych od sprzedaży (CPS) — logika po stronie przeglądarki.
  *
- * ES5 celowo: ten sam plik trafia do tagu Custom HTML w GTM (`npm run build` → gtm/01-library.html),
+ * ES5 celowo: ten plik wkleja się do tagu Custom HTML w GTM,
  * a starsze przeglądarki i walidator GTM nie znoszą składni ES2015+.
  *
  * Sam plik niczego nie zapisuje ani nie odczytuje z urządzenia przy ładowaniu — tylko definiuje funkcje.
@@ -251,12 +250,38 @@
     return '';
   }
 
-  // maxAgeDays = 0 usuwa ciasteczko.
+  function domainCandidates(host) {
+    if (!host || host.indexOf('.') < 0 || host.indexOf(':') >= 0 || /^[0-9.]+$/.test(host)) return [];
+    var labels = host.split('.');
+    var out = [];
+    for (var i = labels.length - 2; i >= 0; i--) out.push(labels.slice(i).join('.'));
+    return out;
+  }
+
+  function topDomain(doc, domains) {
+    for (var i = 0; i < domains.length; i++) {
+      var attrs = '; Path=/; Domain=' + domains[i];
+      doc.cookie = '_aff_td=1; Max-Age=60' + attrs;
+      if (readCookie(doc, '_aff_td')) { // przeglądarka odrzuca końcówki typu pl i com.pl, więc pierwsza przyjęta to domena główna
+        doc.cookie = '_aff_td=; Max-Age=0' + attrs;
+        return domains[i];
+      }
+    }
+    return '';
+  }
+
   function writeCookie(doc, name, value, maxAgeDays, cfg, isHttps) {
-    var parts = [name + '=' + value, 'Max-Age=' + Math.round(maxAgeDays * DAY), 'Path=/', 'SameSite=Lax'];
-    if (cfg.cookieDomain) parts.push('Domain=' + cfg.cookieDomain);
-    if (isHttps) parts.push('Secure');
-    doc.cookie = parts.join('; ');
+    function write(domain) {
+      var parts = [name + '=' + value, 'Max-Age=' + Math.round(maxAgeDays * DAY), 'Path=/', 'SameSite=Lax'];
+      if (domain) parts.push('Domain=' + domain);
+      if (isHttps) parts.push('Secure');
+      doc.cookie = parts.join('; ');
+    }
+    if (cfg.cookieDomain) return write(cfg.cookieDomain);
+    var domains = domainCandidates(doc.location && doc.location.hostname);
+    if (maxAgeDays > 0) return write(topDomain(doc, domains));
+    write(''); // kasowanie idzie po wszystkich domenach bez testowego cookie, bo tag 05 działa bez zgody
+    for (var i = 0; i < domains.length; i++) write(domains[i]);
   }
 
   return {

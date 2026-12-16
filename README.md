@@ -31,7 +31,6 @@ Kolejność pracy po zmianie w `gtm/00-variable-config.js` albo `simulation/scen
 
 ```bash
 # 1. Zmień gtm/00-variable-config.js (partnerzy) albo simulation/scenarios.js (ścieżki klientów)
-#    po zmianie w src/attribution.js odpal najpierw npm run build
 
 # 2. Przepuść ścieżki przez tagi i wygeneruj na nowo simulation/simulation.csv
 npm run simulate

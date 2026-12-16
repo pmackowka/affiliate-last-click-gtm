@@ -4,7 +4,6 @@
   "private": true,
   "description": "Deduplikacja konwersji partnerów CPS w modelu last click, po stronie klienta w GTM, ze zgodą ad_storage.",
   "scripts": {
-    "build": "node scripts/build-gtm.mjs",
     "check:sql": "node scripts/check-settlement.mjs | bq query --use_legacy_sql=false",
     "simulate": "node simulation/simulate.js",
     "test": "node --test \"test/**/*.test.js\""

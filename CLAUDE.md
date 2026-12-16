@@ -11,15 +11,12 @@ Deduplikacja konwersji partnerów rozliczanych od sprzedaży (CPS) w modelu last
 ```bash
 npm test        # scenariusze z simulation/scenarios.js + testy jednostkowe, Node ≥ 20, zero zależności
 npm run simulate  # decyzje dla każdego partnera z configu → simulation/simulation.csv
-npm run build   # po każdej zmianie src/attribution.js — odbudowuje gtm/01-library.html
 npm run check:sql  # po każdej zmianie sql/01–03; wymaga zalogowanego bq, nie działa w CI
 ```
 
-Test pilnuje, że `gtm/01-library.html` jest zgodny z `src/attribution.js` — bez `npm run build` test pada.
-
 ## Struktura i zasady
 
-- `src/attribution.js` — jedyne źródło logiki. **ES5** (bez `let`/`const`/strzałek/template stringów), bo ten sam kod trafia do tagu Custom HTML w GTM. Plik nie dotyka `document.cookie` przy ładowaniu — tylko definiuje funkcje.
+- `gtm/01-library.html` — jedyne źródło logiki, edytowane ręcznie; testy wyciągają z niego `<script>`. **ES5** (bez `let`/`const`/strzałek/template stringów), bo to tag Custom HTML w GTM. Plik nie dotyka `document.cookie` przy ładowaniu — tylko definiuje funkcje.
 - `gtm/00-variable-config.js` — jedyne miejsce konfiguracji (domena, partnerzy, okna atrybucji, źródła przezroczyste). Testy czytają ten plik, nie kopię.
 - `gtm/0X-*.html` — tagi do wklejenia. Każdy tag czytający lub zapisujący ciasteczko wymaga zgody `ad_storage`; wyjątek: 05 kasuje ciasteczka po wycofaniu zgody i działa bez niej.
 - `docs/contract/umowa-zalacznik-techniczny.md` — draft sekcji technicznej umowy z partnerem, dla prawnika. README, sekcje „Wdrożenie zmian” i „Weryfikacja” — co zmienić w GTM/BigQuery i testy w Podglądzie GTM. **Zmiana logiki lub konfiguracji = sprawdź, czy oba pliki dalej się zgadzają.**

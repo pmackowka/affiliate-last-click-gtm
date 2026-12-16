@@ -3,7 +3,10 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 
-const api = require('../src/attribution.js');
+const library = readFileSync(path.join(__dirname, '..', 'gtm', '01-library.html'), 'utf8');
+const loaded = { exports: {} };
+new Function('module', library.match(/<script>([\s\S]*?)<\/script>/)[1])(loaded);
+const api = loaded.exports;
 const { loadConfig } = require('./harness');
 
 const cfg = loadConfig();
@@ -72,12 +75,6 @@ test('writeCookie ustawia SameSite, Secure i opcjonalną domenę', () => {
   api.writeCookie(doc, '_aff_path', 'partner_a~x', 30, { cookieDomain: '.example-shop.pl' }, true);
   assert.equal(doc.cookie, '_aff_path=partner_a~x; Max-Age=2592000; Path=/; SameSite=Lax; Domain=.example-shop.pl; Secure');
   assert.equal(api.readCookie({ cookie: 'a=1; _aff_path=partner_a~x; b=2' }, '_aff_path'), 'partner_a~x');
-});
-
-test('gtm/01-library.html jest zgodny z src/attribution.js (uruchom npm run build)', async () => {
-  const { renderLibraryTag } = await import('../scripts/build-gtm.mjs');
-  const current = readFileSync(path.join(__dirname, '..', 'gtm', '01-library.html'), 'utf8');
-  assert.equal(current, renderLibraryTag());
 });
 
 test('clearPathOnPurchase działa per partner', () => {
