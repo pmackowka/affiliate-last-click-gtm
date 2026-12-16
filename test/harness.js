@@ -59,10 +59,10 @@ function loadPage(jar, page, purchase) {
 function runScenario(scenario) {
   const jar = createJar();
   for (const step of scenario.steps) loadPage(jar, step, false);
+  const stored = jar.read(START_MS + scenario.buyDay * DAY_MS).match(/_aff_path=([^;]*)/);
   const thankYou = { day: scenario.buyDay, pathname: '/dziekujemy' };
   let aff = loadPage(jar, thankYou, true);
   if (scenario.buyTwice) aff = loadPage(jar, thankYou, true);
-  const stored = jar.read(START_MS + scenario.buyDay * DAY_MS).match(/_aff_path=([^;]*)/);
   return { cookie: stored ? stored[1].replace(/~[0-9a-z]+/g, '') : '', aff };
 }
 
