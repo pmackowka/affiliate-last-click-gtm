@@ -1,4 +1,4 @@
-// Ścieżki klientów — jedyne źródło (README linkuje tutaj). Zmiana logiki = sprawdź też docs/testy-podglad-gtm.md.
+// Ścieżki klientów — jedyne źródło (README linkuje tutaj). Zmiana logiki = sprawdź też docs/wdrozenie.md.
 // Każdy krok: dzień od pierwszego wejścia + adres wejścia (search, opcjonalnie pathname) i referrer.
 // `cookie` = oczekiwana zawartość ciasteczka bez znaczników czasu.
 

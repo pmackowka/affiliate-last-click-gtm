@@ -144,13 +144,13 @@ Reguły inicjowania i `purchase` mogą być istniejącymi regułami sklepu — l
 
 Bez tagu 06 decyzje nie trafią do eksportu GA4, a zapytania z `sql/` nie mają danych.
 
-**Nowy partner** = 4 miejsca oznaczone `[N]` w [architekturze](#architektura-kontenera), bez zmian w kodzie. Kroki, nazwy i ustawienia: [`docs/contract/wdrozenie-zmian.md`](docs/contract/wdrozenie-zmian.md).
+**Nowy partner** = 4 miejsca oznaczone `[N]` w [architekturze](#architektura-kontenera), bez zmian w kodzie. Kroki, nazwy i ustawienia: [`docs/wdrozenie.md`](docs/wdrozenie.md).
 
 Drugi wyzwalacz tagu 02 łapie wejście z linku partnera, gdy zgoda pada na tej samej stronie — GTM nie odpala wstecz tagu zablokowanego na DOM Ready. Tag 05 czyta stan z komend `gtag('consent', 'update', …)` w dataLayer; jeśli CMP ustawia zgodę szablonem GTM, sprawdź w podglądzie, że tag kasuje ciasteczka.
 
 ### Test w podglądzie
 
-Scenariusze z gotowymi adresami i wynikiem oczekiwanym: [`docs/testy-podglad-gtm.md`](docs/testy-podglad-gtm.md). Po publikacji: [`sql/05_qa_checks.sql`](sql/05_qa_checks.sql), zapytanie 1.
+Scenariusze z gotowymi adresami i wynikiem oczekiwanym: [`docs/wdrozenie.md`](docs/wdrozenie.md#testy-w-podglądzie). Po publikacji: [`sql/05_qa_checks.sql`](sql/05_qa_checks.sql), zapytanie 1.
 
 ## Retargeting: dwa modele
 
@@ -164,7 +164,7 @@ Mechanizm widzi tylko kliknięcia — rozliczenie post-view wyklucza załącznik
 
 ## Rozliczenia i umowa
 
-Prowizja tylko za zamówienia z decyzją tagu wskazującą partnera; bez zgody nie ma decyzji ani prowizji (rekompensuje to stawka podstawowa), kody rabatowe nie przypisują zamówień. Warunki dla partnera: [`docs/contract/umowa-zalacznik-techniczny.md`](docs/contract/umowa-zalacznik-techniczny.md); gdzie je wdrożyć: [`docs/contract/wdrozenie-zmian.md`](docs/contract/wdrozenie-zmian.md).
+Prowizja tylko za zamówienia z decyzją tagu wskazującą partnera; bez zgody nie ma decyzji ani prowizji (rekompensuje to stawka podstawowa), kody rabatowe nie przypisują zamówień. Warunki dla partnera: [`docs/contract/umowa-zalacznik-techniczny.md`](docs/contract/umowa-zalacznik-techniczny.md); gdzie je wdrożyć: [`docs/wdrozenie.md`](docs/wdrozenie.md).
 
 ## BigQuery
 
