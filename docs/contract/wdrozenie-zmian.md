@@ -30,4 +30,6 @@ Pozostałe miejsca: **Wyzwalacze** `AFF 02 - consent update` i `AFF 04 - winner 
 
 **Kolejność wdrożenia:** zmiany w BigQuery od razu z `valid_from` = data obowiązywania → zmiany w kontenerze w osobnym obszarze roboczym → testy w Podglądzie → publikacja w dniu obowiązywania, nazwa wersji `AFF — <partner> — <zmiana> — aneks <nr>` → po 24–48 h `sql/05`, zapytania 1 i 3.
 
-**Stałe decyzje bez konfiguracji per partner:** drugi zakup w oknie bez nowego kliknięcia idzie do partnera (`clearPathOnPurchase: false` w `AFF 00 - config`, wspólne dla wszystkich); bez decyzji atrybucji prowizji nie ma; atrybucja tylko dla sklepu WWW (`orders.sales_channel = 'web'`).
+**Drugi zakup w oknie bez nowego kliknięcia** ustawia się per partner w `AFF 00 - config`: `clearPathOnPurchase: false` = idzie do partnera, `true` = wymaga nowego kliknięcia.
+
+**Stałe decyzje bez konfiguracji per partner:** bez decyzji atrybucji prowizji nie ma; atrybucja tylko dla sklepu WWW (`orders.sales_channel = 'web'`).

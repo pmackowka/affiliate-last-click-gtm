@@ -28,7 +28,7 @@
   } else {
     decision = api.decideWinner(path, now, cfg);
     api.writeCookie(document, cfg.txCookieName, orderKey, cfg.cookieMaxAgeDays, cfg, https);
-    if (decision.winner && cfg.clearPathOnPurchase) {
+    if (decision.winner && cfg.partners[decision.winner].clearPathOnPurchase) {
       api.writeCookie(document, cfg.cookieName, '', 0, cfg, https);
     }
   }

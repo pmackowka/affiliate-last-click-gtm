@@ -109,3 +109,24 @@ test('gtm/01-library.html jest zgodny z src/attribution.js (uruchom npm run buil
   const current = readFileSync(path.join(__dirname, '..', 'gtm', '01-library.html'), 'utf8');
   assert.equal(current, renderLibraryTag());
 });
+
+test('clearPathOnPurchase działa per partner', () => {
+  const html = readFileSync(path.join(__dirname, '..', 'gtm', '03-decide-winner.html'), 'utf8');
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+    .replace('{{AFF 00 - config}}', 'partnerCfg')
+    .replace('{{DLV - ecommerce.transaction_id}}', '"EXAMPLE-1"');
+  for (const clear of [false, true]) {
+    const writes = [];
+    const now = Math.floor(Date.now() / 1000);
+    const doc = {
+      get cookie() { return '_aff_path=partner_a~' + now.toString(36); },
+      set cookie(value) { writes.push(value); }
+    };
+    const partnerCfg = loadConfig();
+    partnerCfg.partners.partner_a.clearPathOnPurchase = clear;
+    partnerCfg.partners.partner_b.clearPathOnPurchase = !clear;
+    new Function('window', 'document', 'location', 'partnerCfg', script)(
+      { affAttribution: api }, doc, { protocol: 'https:' }, partnerCfg);
+    assert.equal(writes.some((w) => w.startsWith('_aff_path=; Max-Age=0')), clear);
+  }
+});
