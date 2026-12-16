@@ -4,20 +4,6 @@
   Ustawienia zgody: bez dodatkowej zgody — tag tylko definiuje funkcje, niczego nie zapisuje ani nie czyta.
 -->
 <script>
-/*
- * Atrybucja last click dla partnerów rozliczanych od sprzedaży (CPS) — logika po stronie przeglądarki.
- *
- * ES5 celowo: ten plik wkleja się do tagu Custom HTML w GTM,
- * a starsze przeglądarki i walidator GTM nie znoszą składni ES2015+.
- *
- * Sam plik niczego nie zapisuje ani nie odczytuje z urządzenia przy ładowaniu — tylko definiuje funkcje.
- * Odczyt i zapis ciasteczka robią tagi 02 i 03, które w GTM wymagają zgody `ad_storage`.
- * Tag 05 kasuje ciasteczka po odmowie albo wycofaniu zgody.
- *
- * Format ciasteczka: `token~ts|token~ts|…`
- *   token — źródło wejścia, tylko [a-z0-9._-] (bez kodowania, odporne na `;` i `,` z utm_source),
- *   ts    — sekundy epoki w base36 (krótsze o ~4 znaki niż dziesiętnie).
- */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) {
@@ -37,7 +23,6 @@
     return Object.prototype.hasOwnProperty.call(obj, key);
   }
 
-  // Normalizacja do bezpiecznego alfabetu. Pusty wynik = brak sygnału.
   function sanitizeToken(raw) {
     if (raw === null || raw === undefined) return '';
     var t = String(raw)
@@ -47,7 +32,6 @@
     return t.slice(0, TOKEN_MAX).replace(/[-.]+$/, '');
   }
 
-  // Domena z adresu, bez www. Regex zamiast `new URL`, żeby działało w ES5.
   function hostOf(url) {
     var m = /^[a-z][a-z0-9+.-]*:\/\/([^\/?#:]+)/i.exec(String(url || ''));
     return m ? m[1].toLowerCase().replace(/^www\./, '') : '';
@@ -72,7 +56,6 @@
     return false;
   }
 
-  // Własna domena i jej subdomeny — ruch wewnętrzny nie jest źródłem.
   function isOwnHost(host, ownHosts) {
     var list = ownHosts || [];
     for (var i = 0; i < list.length; i++) {
@@ -102,16 +85,6 @@
     return null;
   }
 
-  /*
-   * Klasyfikacja wejścia na stronę. Strony z noCapturePaths (koszyk, płatność, podziękowanie) nie zapisują
-   * niczego — powrót z bramki czy 3DS banku spoza passThroughHosts nie może odebrać sprzedaży partnerowi.
-   * Na pozostałych stronach kolejność = pierwszeństwo:
-   *   1. utm_source        — jawne oznaczenie kampanii,
-   *   2. identyfikator kliknięcia (gclid, msclkid…) — płatne kliknięcie bez UTM,
-   *   3. referrer zewnętrzny, z wyjątkiem źródeł przezroczystych (płatności, banki, poczta),
-   *   4. brak referrera albo własna domena → null (wejście bezpośrednie nie nadpisuje źródła).
-   * Zwraca { token, kind } albo null, gdy wejścia nie należy zapisywać.
-   */
   function classifyLanding(input, cfg) {
     if (matchesAny(input.pathname || '', cfg.noCapturePaths)) return null;
     var search = input.search;
@@ -127,7 +100,6 @@
 
     var host = hostOf(input.referrer);
     if (!host || isOwnHost(host, cfg.ownHosts)) return null;
-    // Przezroczyste: powrót z bramki płatności czy logowania do banku nie zmienia źródła zakupu.
     if (matchesAny(host, cfg.passThroughHosts)) return null;
 
     var nav = cfg.navigational || [];
@@ -160,13 +132,6 @@
     return parts.join(TOUCH_SEP);
   }
 
-  /*
-   * Dopisanie wejścia do ścieżki. Trzy ograniczenia wzrostu ciasteczka:
-   *   - powtórzone to samo źródło odświeża czas zamiast dopisywać kolejny element,
-   *   - elementy starsze niż cookieMaxAgeDays wypadają,
-   *   - zostaje najwyżej maxTouchpoints ostatnich elementów.
-   */
-  // Wejścia starsze niż cookieMaxAgeDays wypadają (minimalizacja danych).
   function prunePath(path, now, cfg) {
     var maxAge = (cfg.cookieMaxAgeDays || 90) * DAY;
     var out = [];
@@ -189,14 +154,6 @@
     return out;
   }
 
-  /*
-   * Decyzja przy zakupie: last non-direct click z pominięciem wejść nawigacyjnych
-   * (wyszukiwarka organiczna po kliknięciu w partnera to zwykle powrót po nazwie sklepu).
-   * Pierwsze od końca wejście nienawigacyjne rozstrzyga:
-   *   - partner w swoim oknie atrybucji → wygrywa,
-   *   - partner po oknie → nikt (nie cofamy się do starszego partnera),
-   *   - źródło spoza listy partnerów → nikt (sprzedaż należy do innego kanału).
-   */
   function decideWinner(path, now, cfg) {
     if (!path.length) return { winner: null, reason: 'no_touchpoints', touch: '' };
     for (var i = path.length - 1; i >= 0; i--) {
@@ -213,19 +170,13 @@
     return { winner: null, reason: 'only_navigational', touch: '' };
   }
 
-  // Ścieżka czytelna dla raportu GA4: same tokeny, ucięte do limitu parametru.
   function pathLabel(path) {
     var tokens = [];
     for (var i = 0; i < path.length; i++) tokens.push(path[i].t);
-    return tokens.join('>').slice(0, 100);
+    while (tokens.join('>').length > 100) tokens.shift();
+    return tokens.join('>');
   }
 
-  /*
-   * Ostatnia decyzja użytkownika z wpisów ['consent', 'update', {...}] w dataLayer (komenda zgody CMP): 'granted', 'denied' albo ''.
-   * Komendy 'default' są pomijane celowo — przed odpowiedzią CMP default to zwykle 'denied',
-   * a skasowanie ciasteczka na tej podstawie wymazałoby ścieżkę klientom, którzy zgodę dali.
-   * '' = brak sygnału (np. CMP ustawia zgodę szablonem GTM, bez komend w dataLayer).
-   */
   function consentUpdateState(dataLayer, key) {
     var list = dataLayer || [];
     var state = '';
@@ -239,7 +190,6 @@
     return state;
   }
 
-  // --- Ciasteczka. Odczyt i zapis wyłącznie z tagów wymagających zgody ad_storage; kasowanie (tag 05) bez niej. ---
 
   function readCookie(doc, name) {
     var pairs = String(doc.cookie || '').split(/;\s*/);
@@ -262,7 +212,7 @@
     for (var i = 0; i < domains.length; i++) {
       var attrs = '; Path=/; Domain=' + domains[i];
       doc.cookie = '_aff_td=1; Max-Age=60' + attrs;
-      if (readCookie(doc, '_aff_td')) { // przeglądarka odrzuca końcówki typu pl i com.pl, więc pierwsza przyjęta to domena główna
+      if (readCookie(doc, '_aff_td')) {
         doc.cookie = '_aff_td=; Max-Age=0' + attrs;
         return domains[i];
       }
@@ -280,7 +230,7 @@
     if (cfg.cookieDomain) return write(cfg.cookieDomain);
     var domains = domainCandidates(doc.location && doc.location.hostname);
     if (maxAgeDays > 0) return write(topDomain(doc, domains));
-    write(''); // kasowanie idzie po wszystkich domenach bez testowego cookie, bo tag 05 działa bez zgody
+    write('');
     for (var i = 0; i < domains.length; i++) write(domains[i]);
   }
 
