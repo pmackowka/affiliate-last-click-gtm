@@ -164,7 +164,7 @@ Mechanizm widzi tylko kliknięcia — rozliczenie post-view wyklucza załącznik
 
 ## Rozliczenia i umowa
 
-Prowizja tylko za zamówienia z decyzją tagu wskazującą partnera; bez zgody nie ma decyzji ani prowizji (rekompensuje to stawka podstawowa), kody rabatowe nie przypisują zamówień. Warunki dla partnera: [`docs/contract/zalacznik-techniczny.md`](docs/contract/zalacznik-techniczny.md); gdzie je wdrożyć: [`docs/contract/wdrozenie-zmian.md`](docs/contract/wdrozenie-zmian.md).
+Prowizja tylko za zamówienia z decyzją tagu wskazującą partnera; bez zgody nie ma decyzji ani prowizji (rekompensuje to stawka podstawowa), kody rabatowe nie przypisują zamówień. Warunki dla partnera: [`docs/contract/umowa-zalacznik-techniczny.md`](docs/contract/umowa-zalacznik-techniczny.md); gdzie je wdrożyć: [`docs/contract/wdrozenie-zmian.md`](docs/contract/wdrozenie-zmian.md).
 
 ## BigQuery
 
