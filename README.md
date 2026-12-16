@@ -111,7 +111,7 @@ Przepływ: `01` ładuje funkcje → `02` zapisuje wejścia → `03` przy zakupie
 
 | Nazwa | Typ | Ustawienia |
 |---|---|---|
-| `AFF 00 - config` | Niestandardowy JS | [`gtm/variable-config.js`](gtm/variable-config.js) — **podmień domenę, partnerów i `noCapturePaths`** |
+| `AFF 00 - config` | Niestandardowy JS | [`gtm/00-variable-config.js`](gtm/00-variable-config.js) — **podmień domenę, partnerów i `noCapturePaths`** |
 | `AFF 04 - aff.order_id`, `.winner`, `.reason`, `.touch`, `.path` | Warstwa danych v2 | pola `aff` |
 | `DLV - ecommerce.transaction_id`, `…currency` | Warstwa danych v2 | pola `ecommerce` — jeśli sklep ma już takie zmienne, użyj istniejących |
 | `JS - order value net of shipping` | Niestandardowy JS | `value − shipping` — **tylko jeśli `value` zawiera wysyłkę**, inaczej odejmiesz ją dwa razy |
@@ -191,7 +191,7 @@ npm run check:sql  # rozliczenie SQL na fikcyjnych zamówieniach (wymaga bq; poz
 npm run build   # po zmianie src/attribution.js — odbudowuje gtm/01-library.html
 ```
 
-Testy czytają [`gtm/variable-config.js`](gtm/variable-config.js) — ten sam plik, który wklejasz do GTM — i pilnują, że `01-library.html` jest aktualny.
+Testy czytają [`gtm/00-variable-config.js`](gtm/00-variable-config.js) — ten sam plik, który wklejasz do GTM — i pilnują, że `01-library.html` jest aktualny.
 
 Kto wygrywa w jakiej ścieżce: [`tests/journeys.js`](tests/journeys.js) (18 ścieżek, także powroty z bramek, banków i poczty, których nie odtworzysz ręcznie).
 

@@ -1,6 +1,6 @@
 # Wdrożenie zmian z umowy — notatka robocza
 
-Dla wdrażającego, nie dla prawnika. `gtm/variable-config.js` w repo to wzorzec pod testy — konfiguracja sklepu żyje w kontenerze.
+Dla wdrażającego, nie dla prawnika. `gtm/00-variable-config.js` w repo to wzorzec pod testy — konfiguracja sklepu żyje w kontenerze.
 
 ## Gdzie co jest w GTM
 

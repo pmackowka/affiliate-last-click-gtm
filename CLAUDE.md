@@ -19,7 +19,7 @@ Test pilnuje, że `gtm/01-library.html` jest zgodny z `src/attribution.js` — b
 ## Struktura i zasady
 
 - `src/attribution.js` — jedyne źródło logiki. **ES5** (bez `let`/`const`/strzałek/template stringów), bo ten sam kod trafia do tagu Custom HTML w GTM. Plik nie dotyka `document.cookie` przy ładowaniu — tylko definiuje funkcje.
-- `gtm/variable-config.js` — jedyne miejsce konfiguracji (domena, partnerzy, okna atrybucji, źródła przezroczyste). Testy czytają ten plik, nie kopię.
+- `gtm/00-variable-config.js` — jedyne miejsce konfiguracji (domena, partnerzy, okna atrybucji, źródła przezroczyste). Testy czytają ten plik, nie kopię.
 - `gtm/0X-*.html` — tagi do wklejenia. Każdy tag czytający lub zapisujący ciasteczko wymaga zgody `ad_storage`; wyjątek: 05 kasuje ciasteczka po wycofaniu zgody i działa bez niej.
 - `docs/contract/` — `zalacznik-techniczny.md` (draft sekcji technicznej umowy z partnerem, dla prawnika) i `wdrozenie-zmian.md` (zapis umowy → miejsce w GTM/BigQuery). **Zmiana logiki lub konfiguracji = sprawdź, czy oba pliki dalej się zgadzają.**
 - Nazwy encji GTM: `AFF NN - …` (np. `AFF 00 - config`, `AFF 03 - decide winner`, `AFF 06 - GA4 affiliate_attribution`) — te same w README, `gtm/*.html` i w kontenerze GTM. Zmiana nazwy zmiennej = zmiana odwołań `{{…}}` w kodzie tagów.

@@ -8,7 +8,7 @@ const journeys = require('./journeys.js');
 
 // Konfiguracja wczytana z pliku, który wkleja się do GTM — testy sprawdzają realne ustawienia, nie kopię.
 function loadConfig() {
-  const src = readFileSync(path.join(__dirname, '..', 'gtm', 'variable-config.js'), 'utf8');
+  const src = readFileSync(path.join(__dirname, '..', 'gtm', '00-variable-config.js'), 'utf8');
   return new Function(`return (${src})`)()();
 }
 
