@@ -130,3 +130,13 @@ test('clearPathOnPurchase działa per partner', () => {
     assert.equal(writes.some((w) => w.startsWith('_aff_path=; Max-Age=0')), clear);
   }
 });
+
+test('symulacja: każdy partner z configu daje trzy oczekiwane decyzje', () => {
+  const rows = require('../simulation/simulate.js').buildRows();
+  const expected = Object.keys(cfg.partners).flatMap((id) => [
+    `${id} ${id} partner_last_click`,
+    `${id} none partner_window_expired`,
+    `${id} none non_partner_last_click`
+  ]);
+  assert.deepEqual(rows.map((r) => `${r.partner} ${r.aff_winner} ${r.aff_reason}`), expected);
+});

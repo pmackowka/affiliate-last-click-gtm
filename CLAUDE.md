@@ -10,6 +10,7 @@ Deduplikacja konwersji partnerów rozliczanych od sprzedaży (CPS) w modelu last
 
 ```bash
 npm test        # 18 ścieżek z README + testy jednostkowe, Node ≥ 20, zero zależności
+npm run simulate  # decyzje dla każdego partnera z configu → simulation/simulation.csv
 npm run build   # po każdej zmianie src/attribution.js — odbudowuje gtm/01-library.html
 npm run check:sql  # po każdej zmianie sql/01–03; wymaga zalogowanego bq, nie działa w CI
 ```

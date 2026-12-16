@@ -1,0 +1,16 @@
+partner,scenario,journey,aff_order_id,aff_winner,aff_reason,aff_touch,aff_path
+partner_a,klik partnera i zakup,dzień 0: klik partner_a → dzień 1: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a
+partner_a,zakup dzień po oknie atrybucji,dzień 0: klik partner_a → dzień 29: powrót bez parametrów → dzień 31: zakup,EXAMPLE-1001,none,partner_window_expired,partner_a,partner_a
+partner_a,po partnerze klik w Google Ads,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_a>google-ads
+partner_b,klik partnera i zakup,dzień 0: klik partner_b → dzień 1: zakup,EXAMPLE-1001,partner_b,partner_last_click,partner_b,partner_b
+partner_b,zakup dzień po oknie atrybucji,dzień 0: klik partner_b → dzień 29: powrót bez parametrów → dzień 31: zakup,EXAMPLE-1001,none,partner_window_expired,partner_b,partner_b
+partner_b,po partnerze klik w Google Ads,dzień 0: klik partner_b → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_b>google-ads
+partner_c,klik partnera i zakup,dzień 0: klik partner_c → dzień 1: zakup,EXAMPLE-1001,partner_c,partner_last_click,partner_c,partner_c
+partner_c,zakup dzień po oknie atrybucji,dzień 0: klik partner_c → dzień 13: powrót bez parametrów → dzień 15: zakup,EXAMPLE-1001,none,partner_window_expired,partner_c,partner_c
+partner_c,po partnerze klik w Google Ads,dzień 0: klik partner_c → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_c>google-ads
+partner_d,klik partnera i zakup,dzień 0: klik partner_d → dzień 1: zakup,EXAMPLE-1001,partner_d,partner_last_click,partner_d,partner_d
+partner_d,zakup dzień po oknie atrybucji,dzień 0: klik partner_d → dzień 6: powrót bez parametrów → dzień 8: zakup,EXAMPLE-1001,none,partner_window_expired,partner_d,partner_d
+partner_d,po partnerze klik w Google Ads,dzień 0: klik partner_d → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_d>google-ads
+retargeting_a,klik partnera i zakup,dzień 0: klik retargeting_a → dzień 1: zakup,EXAMPLE-1001,retargeting_a,partner_last_click,retargeting_a,retargeting_a
+retargeting_a,zakup dzień po oknie atrybucji,dzień 0: klik retargeting_a → dzień 6: powrót bez parametrów → dzień 8: zakup,EXAMPLE-1001,none,partner_window_expired,retargeting_a,retargeting_a
+retargeting_a,po partnerze klik w Google Ads,dzień 0: klik retargeting_a → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,retargeting_a>google-ads

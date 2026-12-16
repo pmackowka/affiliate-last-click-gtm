@@ -16,7 +16,7 @@
 | Koniec współpracy | BigQuery, tag, config | `valid_to` = data końca, wstrzymaj tag, wpis w `partners` usuń po upływie okna |
 | Inny baner zgód | wyzwalacz `AFF 02 - consent update` | nazwa eventu nowego banera; sprawdź, czy wysyła `gtag('consent', 'update', …)`, bo czyta to tag 05 |
 
-Kolejność: osobny obszar roboczy → testy w Podglądzie → publikacja → po 24–48 h `sql/05_qa_checks.sql`.
+Kolejność: `npm run simulate` i przegląd `simulation/simulation.csv` → osobny obszar roboczy → testy w Podglądzie → publikacja → po 24–48 h `sql/05_qa_checks.sql`.
 
 ## Testy w Podglądzie
 
