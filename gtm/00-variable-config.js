@@ -10,12 +10,12 @@ function () {
       partner_b: { sources: ['partner_b'], windowDays: 30, clearPathOnPurchase: false },
       partner_c: { sources: ['partner_c'], windowDays: 14, clearPathOnPurchase: false },
       partner_d: { sources: ['partner_d', 'comparison-d.example'], windowDays: 7, clearPathOnPurchase: false }, // porównywarka bez UTM: łapiemy ją też po domenie odsyłającej
-      retargeting_a: { sources: ['retargeting_a'], windowDays: 7, clearPathOnPurchase: false }
+      retargeting_a: { sources: ['retargeting_a'], windowDays: 7, clearPathOnPurchase: true } // true: po wygranym zakupie kasujemy ścieżkę, kolejny zakup wymaga nowego kliknięcia; false: kolejny zakup w oknie też idzie do partnera
     },
 
-    ownHosts: ['example-shop.pl'],
+    ownHosts: ['example-shop.pl'], // domeny sklepu (z subdomenami): przejście z nich to ruch wewnętrzny, nie nowe źródło
 
-    cookieDomain: '',
+    cookieDomain: '', // po to, żeby zapisać cookie na domenie głównej: '.example-shop.pl' = widać je na www, m., checkout.; puste = tylko na subdomenie, która je zapisała
 
     noCapturePaths: ['^/(koszyk|checkout|zamowienie|platnosc|payment)(/|$)', '^/dziekujemy(/|$)'],
 
@@ -28,8 +28,8 @@ function () {
     // ============================================================================================
     // 2. TEGO ZWYKLE NIE RUSZASZ: ustawienia mechanizmu
     // ============================================================================================
-    cookieName: '_aff_path',
-    txCookieName: '_aff_tx',
+    cookieName: '_aff_path', // nazwa cookie ze ścieżką wejść, np. _aff_path=partner_a~tq4k2o|partner_b~tq6x1d (źródło~czas kliknięcia)
+    txCookieName: '_aff_tx', // nazwa cookie z numerem ostatniego zamówienia, np. _aff_tx=example-1001 
     maxTouchpoints: 10,
     clickIds: {
       gclid: 'google-ads',
@@ -45,7 +45,8 @@ function () {
       '(^|\\.)dotpay\\.pl$', '(^|\\.)imoje\\.pl$', '(^|\\.)paynow\\.pl$',
       '(^|\\.)ipko\\.pl$', '(^|\\.)pekao24\\.pl$', '(^|\\.)aliorbank\\.pl$', '(^|\\.)mbank\\.pl$',
       '(^|\\.)santander\\.pl$', '(^|\\.)ingbank\\.pl$', '(^|\\.)bankmillennium\\.pl$',
-      '(^|\\.)credit-agricole\\.pl$', '(^|\\.)inteligo\\.pl$', '(^|\\.)getinbank\\.pl$',
+      '(^|\\.)credit-agricole\\.pl$', '(^|\\.)inteligo\\.pl$', '(^|\\.)getinbank\\.pl$', '(^|\\.)velobank\\.pl$', '(^|\\.)bnpparibas\\.pl$',
+      '^appleid\\.apple\\.com$',
       '^mail\\.google\\.com$', '^poczta\\.(onet|wp|interia|o2)\\.pl$', '^outlook\\.live\\.com$', '^outlook\\.(office\\.com|office365\\.com|cloud\\.microsoft)$',
       '^com\\.google\\.android\\.gm$', '^com\\.microsoft\\.office\\.outlook$'
     ],
