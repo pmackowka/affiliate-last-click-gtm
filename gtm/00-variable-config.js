@@ -13,10 +13,6 @@ function () {
     // Pusta wartość = ciasteczko tylko dla bieżącego hosta. Przy subdomenach (m., checkout.) wpisz '.example-shop.pl'.
     cookieDomain: '',
     maxTouchpoints: 10,
-    // true = po zakupie przypisanym partnerowi ścieżka się zeruje i kolejny zakup wymaga nowego kliknięcia.
-    // false = kolejne zakupy w oknie też idą do tego partnera (zależy od umowy).
-    clearPathOnPurchase: false,
-
     // Ścieżki, na których wejście nigdy nie jest zapisywane: koszyk, płatność, powrót z bramki, podziękowanie.
     // Ochrona przed bramkami i stronami 3DS banków, których nie ma w passThroughHosts. Podmień na ścieżki sklepu.
     noCapturePaths: ['^/(koszyk|checkout|zamowienie|platnosc|payment)(/|$)', '^/dziekujemy(/|$)'],
@@ -60,12 +56,12 @@ function () {
     // sources: wartości utm_source (albo tokeny referrera) przypisane partnerowi.
     // windowDays: okno atrybucji z umowy.
     partners: {
-      partner_a: { sources: ['partner_a'], windowDays: 30 },
-      partner_b: { sources: ['partner_b'], windowDays: 30 },
-      partner_c: { sources: ['partner_c'], windowDays: 14 },
-      partner_d: { sources: ['partner_d', 'comparison-d.example'], windowDays: 7 },
+      partner_a: { sources: ['partner_a'], windowDays: 30, clearPathOnPurchase: false },
+      partner_b: { sources: ['partner_b'], windowDays: 30, clearPathOnPurchase: false },
+      partner_c: { sources: ['partner_c'], windowDays: 14, clearPathOnPurchase: false },
+      partner_d: { sources: ['partner_d', 'comparison-d.example'], windowDays: 7, clearPathOnPurchase: false },
       // Retargeting rozliczany CPS post-click — konkuruje z partnerami jak każda sieć afiliacyjna.
-      retargeting_a: { sources: ['retargeting_a'], windowDays: 7 }
+      retargeting_a: { sources: ['retargeting_a'], windowDays: 7, clearPathOnPurchase: false }
       // retargeting_b celowo poza listą: rozliczany CPC/CPM, jego pixel zakupu odpala się zawsze (przy zgodzie).
     }
   };
