@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 *.log
+HANDOFF.md
+WZORZEC-OUTPUTU.md
