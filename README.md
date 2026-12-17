@@ -23,7 +23,7 @@ Tagi `02`, `03` i `04x` działają tylko przy zgodzie `ad_storage`, ustawionej w
 
 Wszystkie tagi czytają zmienną `AFF 00 - config` z pliku [`gtm/00-variable-config.js`](gtm/00-variable-config.js), tam są partnerzy i ich okna atrybucji. Zmienne warstwy danych: `aff.order_id`, `aff.winner`, `aff.reason`, `aff.touch`, `aff.path`, `ecommerce.transaction_id`, `ecommerce.currency`.
 
-Diagramy: [`uml-diagram.md`](uml-diagram.md) (sekwencja UML), [`bpmn-diagram.svg`](bpmn-diagram.svg) (proces biznesowy, BPMN), [schemat poglądowy trzech etapów](#schemat-poglądowy-trzy-etapy) na dole.
+Diagramy: [`uml-diagram.md`](uml-diagram.md) (sekwencja UML), [`bpmn-diagram.svg`](bpmn-diagram.svg) (proces, BPMN 2.0; źródło do otwarcia w [demo.bpmn.io](https://demo.bpmn.io): [`bpmn-diagram.bpmn`](bpmn-diagram.bpmn)), [schemat poglądowy trzech etapów](#schemat-poglądowy-trzy-etapy) na dole.
 
 ## Weryfikacja
 
