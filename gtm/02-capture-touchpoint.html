@@ -1,32 +1,50 @@
 <!--
+  Po co: Ten tag zapisuje w cookie `_aff_path`, skąd klient wszedł na stronę, np. z linku Partnera A.
+  Odpala się na każdej odsłonie i zaraz po zmianie zgody, ale tylko przy zgodzie `ad_storage`.
+  Gdy jest nowe źródło, dopisuje je na koniec ścieżki, a gdy go nie ma, zapisuje tę samą ścieżkę jeszcze raz, żeby Safari jej nie skasowało.
+  Nikogo nie wybiera, zwycięzcę liczy dopiero tag 03 przy zakupie.
+
   GTM → Tag „Niestandardowy kod HTML”, nazwa: `AFF 02 - capture touchpoint`.
   Wyzwalacze: `AFF 02 - DOM Ready` ORAZ `AFF 02 - consent update`.
   Ustawienia zgody: „Wymagaj dodatkowej zgody” → ad_storage.
-
-  Drugi wyzwalacz łapie częsty przypadek: klient wchodzi z linku partnera i dopiero na tej stronie
-  klika „Akceptuję”. GTM nie odpala wstecz tagu zablokowanego na DOM Ready, więc bez wyzwalacza
-  zgody wejście z pierwszej strony przepadłoby.
-
-  Ciasteczko jest zapisywane na nowo przy każdej odsłonie, także bez nowego wejścia: Safari (ITP)
-  liczy limit życia ciasteczek z JavaScriptu (7 dni, 24 h po linku z parametrami z domeny
-  śledzącej) od ostatniego zapisu. Okno atrybucji liczy się dalej od czasu kliknięcia w ścieżce.
 -->
 <script>
 (function () {
   var api = window.affAttribution;
   var cfg = {{AFF 00 - config}};
   if (!api || !cfg) return;
-  // Raz na stronę: przy zgodzie udzielonej wcześniej odpalą się oba wyzwalacze.
-  if (window.__affTouchCaptured) return;
+  if (window.__affTouchCaptured && api.readCookie(document, cfg.cookieName)) return; // raz na stronę, chyba że tag 05 skasował cookie
   window.__affTouchCaptured = true;
 
   var touch = api.classifyLanding({ pathname: location.pathname, search: location.search, referrer: document.referrer }, cfg);
   var now = Math.floor(new Date().getTime() / 1000);
   var path = api.parsePath(api.readCookie(document, cfg.cookieName));
-  // Bez nowego wejścia: tylko odświeżenie zapisu (limit Safari liczy się od ostatniego zapisu).
-  path = touch ? api.appendTouch(path, touch.token, now, cfg) : api.prunePath(path, now, cfg);
+  path = touch ? api.appendTouch(path, touch.token, now, cfg) : api.prunePath(path, now, cfg); // bez nowego wejścia tylko odświeżamy zapis
   if (!path.length) return;
   api.writeCookie(document, cfg.cookieName, api.serializePath(path), cfg.cookieMaxAgeDays, cfg,
     location.protocol === 'https:');
 })();
 </script>
+
+<!--
+GTM: DOM Ready albo zmiana zgody, ad_storage = granted
+      │
+      ▼
+┌─ AFF 02 - capture touchpoint ─────────────────────────────┐
+│  przykład: adres  example-shop.pl/?utm_source=partner_b   │
+│            cookie _aff_path=partner_a~tq4k2o              │
+│                                                           │
+│  1. już zapisane na tej stronie i cookie jest?  nie       │
+│  2. classifyLanding   ──►  źródło: partner_b              │
+│  3. parsePath         ──►  ścieżka: partner_a             │
+│  4. appendTouch       ──►  ścieżka: partner_a, partner_b  │
+│     (gdyby źródła nie było: prunePath, bez dopisywania)   │
+│  5. writeCookie       ──►  zapis na 30 dni                │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+_aff_path=partner_a~tq4k2o|partner_b~tq6x1d
+      │
+      ▼
+przy zakupie czyta to tag 03 i wybiera: partner_b
+-->
