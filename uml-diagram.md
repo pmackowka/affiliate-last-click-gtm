@@ -4,6 +4,7 @@ Przykład: klient klika link Partnera A, 2 dni później link Partnera B i kupuj
 
 ```mermaid
 sequenceDiagram
+    autonumber
     actor K as Klient
     participant W as :SklepWWW
     participant G as :GTM
