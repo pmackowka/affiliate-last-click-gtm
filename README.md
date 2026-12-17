@@ -23,7 +23,7 @@ Tagi `02`, `03` i `04x` działają tylko przy zgodzie `ad_storage`, ustawionej w
 
 Wszystkie tagi czytają zmienną `AFF 00 - config` z pliku [`gtm/00-variable-config.js`](gtm/00-variable-config.js), tam są partnerzy i ich okna atrybucji. Zmienne warstwy danych: `aff.order_id`, `aff.winner`, `aff.reason`, `aff.touch`, `aff.path`, `ecommerce.transaction_id`, `ecommerce.currency`.
 
-Diagramy: [`uml-diagram.md`](uml-diagram.md) (trzy etapy i scenariusz krok po kroku).
+Diagramy: [`uml-diagram.md`](uml-diagram.md) (sekwencja UML), [`bpmn-diagram.svg`](bpmn-diagram.svg) (proces biznesowy, BPMN), [schemat poglądowy trzech etapów](#schemat-poglądowy-trzy-etapy) na dole.
 
 ## Weryfikacja
 
@@ -90,3 +90,47 @@ Wynik symulacji ([`simulation/simulation.csv`](simulation/simulation.csv)): ści
 - **Tylko sklep WWW:** aplikacje, telefon, marketplace i B2B są poza rozliczeniem.
 
 Dokumentacja: [Consent Mode: zgoda nieustawiona w GTM](https://developers.google.com/tag-platform/tag-manager/templates/api#isconsentgranted).
+
+## Schemat poglądowy: trzy etapy
+
+```mermaid
+---
+config:
+  themeVariables:
+    fontSize: 12px
+  flowchart:
+    nodeSpacing: 20
+    rankSpacing: 25
+    padding: 6
+---
+flowchart LR
+    subgraph E1["ETAP 1: każda odsłona, ścieżka wejść"]
+        T1["Custom HTML<br/>gtm/01-library.html<br/>ładuje funkcje dla pozostałych skryptów<br/>trigger: Initialization"]:::own
+        URL["AKCJA KLIENTA<br/>wejście na stronę<br/>utm_source, click id, referrer"]:::site --> T2["Custom HTML<br/>gtm/02-capture-touchpoint.html<br/>zapisuje, skąd przyszedł klient<br/>trigger: DOM Ready, OneTrustGroupsUpdated (event banera zgód, nazwa zależy od CMP)"]:::own
+        T2 --> CK["COOKIE w przeglądarce<br/>_aff_path<br/>ostatnie 10 wejść, 30 dni"]:::site
+        NO["AKCJA KLIENTA<br/>odmowa albo wycofanie zgody"]:::site --> T5["Custom HTML<br/>gtm/05-consent-revoke.html<br/>kasuje _aff_path i _aff_tx<br/>trigger: DOM Ready, OneTrustGroupsUpdated (event banera zgód, nazwa zależy od CMP)"]:::own
+        T5 -->|usuwa| CK
+    end
+
+    subgraph E2["ETAP 2: zakup, jedna decyzja"]
+        T3["Custom HTML<br/>gtm/03-decide-winner.html<br/>wybiera partnera<br/>trigger: purchase"]:::own -->|wygrał partner| PX["Custom HTML, kod od sieci<br/>gtm/04-partner-purchase-example.html<br/>powiadamia sieć zwycięzcy o sprzedaży<br/>osobny skrypt na partnera:<br/>04a Partner X, 04b Partner Y itd.<br/>trigger: aff_decision<br/>warunek: aff.winner = ID partnera, np. partner_b"]:::vendor
+        T3 -->|zawsze, także gdy wygrał partner| T6["Zdarzenie GA4, wyklikane w GTM, bez pliku<br/>wysyła każdą decyzję do GA4, także „nikt”<br/>event affiliate_attribution<br/>trigger: aff_decision"]:::own
+    end
+
+    subgraph E3["ETAP 3: po okresie zwrotów, prowizja"]
+        GA["DANE: tabele w BigQuery<br/>eksport z GA4<br/>decyzje z tagu"]:::tool --> S2["SKRYPT SQL w BigQuery<br/>sql/02_order_attribution.sql<br/>łączy decyzje z zamówieniami<br/>i odejmuje zwroty<br/>trigger: ręcznie, po okresie zwrotów"]:::own
+        BE["BAZA TRANSAKCYJNA<br/>kwoty, kanał, zwroty"]:::ext --> S2
+        S2 --> S3["SKRYPT SQL w BigQuery<br/>sql/03_settlement.sql<br/>prowizja wg stawki z dnia zakupu<br/>z tabeli partner_contracts<br/>trigger: ręcznie, po sql/02"]:::own
+    end
+
+    CK -->|odczyt ścieżki| T3
+    T6 --> GA
+
+    classDef tool fill:#2196f340,stroke:#2196f3
+    classDef vendor fill:#ff980040,stroke:#ff9800
+    classDef own fill:#4caf5040,stroke:#4caf50
+    classDef site fill:#f4433640,stroke:#f44336
+    classDef ext fill:#9e9e9e40,stroke:#9e9e9e
+```
+
+Kolory: 🟩 nasze tagi i SQL, 🟧 skrypt od sieci partnera, 🟦 GTM, GA4 i BigQuery, 🟥 klient i przeglądarka, ⬜ baza transakcyjna.
