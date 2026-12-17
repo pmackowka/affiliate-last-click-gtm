@@ -1,3 +1,7 @@
+// Po co: Ten plik testuje pojedyncze funkcje z `gtm/01-library.html`: rozpoznanie źródła, ścieżkę w cookie, wybór zwycięzcy i zapis cookie.
+// Każdy test podaje funkcji małe wejście, np. adres z `utm_source=partner_b`, i sprawdza, co z niej wyszło.
+// Odpalasz go przez `npm test`, lokalnie albo w CI.
+
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
@@ -97,3 +101,62 @@ test('clearPathOnPurchase działa per partner', () => {
     assert.equal(writes.some((w) => w.startsWith('_aff_path=; Max-Age=0')), clear);
   }
 });
+
+test('powrót z appleid.apple.com nie jest nowym źródłem, wygrywa partner', () => {
+  const path = api.appendTouch([], 'partner_a', T0, cfg);
+  assert.equal(api.classifyLanding({ search: '', referrer: 'https://appleid.apple.com/' }, cfg), null);
+  assert.deepEqual(api.decideWinner(path, T0 + 600, cfg), { winner: 'partner_a', reason: 'partner_last_click', touch: 'partner_a' });
+});
+
+test('same wejścia z wyszukiwarek nie dają zwycięzcy', () => {
+  let path = api.appendTouch([], 'organic.google', T0, cfg);
+  path = api.appendTouch(path, 'organic.bing', T0 + DAY, cfg);
+  assert.deepEqual(api.decideWinner(path, T0 + 2 * DAY, cfg), { winner: null, reason: 'only_navigational', touch: '' });
+});
+
+test('pathLabel mieści się w 100 znakach i zachowuje ostatnie wejście', () => {
+  const path = ['a', 'b', 'c', 'd'].map((c) => ({ t: c.repeat(32), ts: T0 }));
+  assert.equal(api.pathLabel(path), ['b', 'c', 'd'].map((c) => c.repeat(32)).join('>'));
+});
+
+test('writeCookie sam znajduje domenę główną, a kasuje na wszystkich poziomach', () => {
+  const writes = [];
+  let jar = '';
+  const doc = {
+    location: { hostname: 'www.example-shop.com.pl' },
+    get cookie() { return jar; },
+    set cookie(value) {
+      writes.push(value);
+      if (/Domain=com\.pl$/.test(value)) return; // przeglądarka odrzuca cookie na sufiksie publicznym
+      jar = /Max-Age=0/.test(value) ? '' : value.split(';')[0];
+    },
+  };
+  api.writeCookie(doc, '_aff_path', 'partner_a~x', 30, {}, false);
+  assert.equal(writes.at(-1), '_aff_path=partner_a~x; Max-Age=2592000; Path=/; SameSite=Lax; Domain=example-shop.com.pl');
+
+  writes.length = 0;
+  api.writeCookie(doc, '_aff_path', '', 0, {}, false);
+  const base = '_aff_path=; Max-Age=0; Path=/; SameSite=Lax';
+  assert.deepEqual(writes, [base, base + '; Domain=com.pl', base + '; Domain=example-shop.com.pl', base + '; Domain=www.example-shop.com.pl']);
+});
+
+/*
+TERMINAL: npm test
+      │
+      ▼
+test/attribution.test.js
+      │  wyciąga <script> z gtm/01-library.html  ──►  api (funkcje biblioteki)
+      │  wczytuje gtm/00-variable-config.js      ──►  cfg (partnerzy, okna, hosty)
+      ▼
+┌─ przykład: powrót z logowania Apple ──────────────────────┐
+│  1. appendTouch([], 'partner_a', T0)                      │
+│        ──► ścieżka: partner_a                             │
+│  2. classifyLanding(referrer: appleid.apple.com)          │
+│        ──► null, bo host jest w passThroughHosts          │
+│  3. decideWinner(ścieżka, T0 + 10 minut)                  │
+│        ──► winner: partner_a, reason: partner_last_click  │
+└───────────────────────────────────────────────────────────┘
+      │
+      ├── wynik taki jak w assert ──► ✅ test zielony
+      └── inny                    ──► ❌ test czerwony, CI czerwone
+*/
