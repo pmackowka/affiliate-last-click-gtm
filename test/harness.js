@@ -1,12 +1,21 @@
+// Po co: To udawana przeglądarka do testów: ma cookies, adres strony, referrer i zegar, który można przestawić o 30 dni do przodu.
+// Wczytuje te same pliki, które wklejasz do GTM, i odpala tagi `01` i `02` na każdej odsłonie, a przy zakupie jeszcze `03`.
+// Oddaje dwie rzeczy: ścieżkę z cookie sprzed zakupu i decyzję, kto wygrał.
+
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const scriptOf = (file) => read(file).match(/<script>([\s\S]*?)<\/script>/)[1]
-  .replaceAll('{{AFF 00 - config}}', '__config')
-  .replaceAll('{{DLV - ecommerce.transaction_id}}', '__orderId');
+function scriptOf(file) {
+  const code = read(file).match(/<script>([\s\S]*?)<\/script>/)[1]
+    .replaceAll('{{AFF 00 - config}}', '__config')
+    .replaceAll('{{DLV - ecommerce.transaction_id}}', '__orderId');
+  const unknown = code.match(/\{\{[^}]+\}\}/);
+  if (unknown) throw new Error(`${file} używa zmiennej GTM ${unknown[0]}, dopisz jej podstawienie w test/harness.js`);
+  return code;
+}
 
 const configSource = `__config = (${read('gtm/00-variable-config.js')})();`;
 const library = scriptOf('gtm/01-library.html');
@@ -67,3 +76,35 @@ function runScenario(scenario) {
 }
 
 module.exports = { loadConfig, runScenario };
+
+/*
+TERMINAL: npm test
+      │
+      ▼
+test/simulation.test.js, test/attribution.test.js
+      │  bierze scenariusz
+      ▼
+simulation/scenarios.js
+  „klik Partnera A w dniu 0, zakup w dniu 31, oczekuję: none”
+      │
+      ▼
+┌─ test/harness.js (atrapa przeglądarki) ───────────────┐
+│  location  = adres z utm_source                       │
+│  document  = referrer + cookies trzymane w Map        │
+│  Date      = 1 września + numer dnia × 24 h           │
+│                                                       │
+│  dzień 0   klik Partnera A  ──► tagi 01, 02           │
+│                                 zapis _aff_path       │
+│  dzień 29  wejście direct   ──► tagi 01, 02           │
+│                                 odświeżenie cookie    │
+│  dzień 31  zakup            ──► tagi 01, 02, 03       │
+│                                 03: minęło 31 > 30    │
+└───────────────────────────────────────────────────────┘
+      │  winner: none
+      │  reason: partner_window_expired
+      ▼
+test porównuje z oczekiwanym wynikiem
+      │
+      ├── zgadza się     ──► ✅ test zielony
+      └── nie zgadza się ──► ❌ test czerwony, CI czerwone
+*/
