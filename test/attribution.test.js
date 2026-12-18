@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const library = readFileSync(path.join(__dirname, '..', 'gtm', '01-library.html'), 'utf8');
 const loaded = { exports: {} };
@@ -134,6 +135,65 @@ test('writeCookie sam znajduje domenę główną, a kasuje na wszystkich pozioma
   api.writeCookie(doc, '_aff_path', '', 0, {}, false);
   const base = '_aff_path=; Max-Age=0; Path=/; SameSite=Lax';
   assert.deepEqual(writes, [base, base + '; Domain=com.pl', base + '; Domain=example-shop.com.pl', base + '; Domain=www.example-shop.com.pl']);
+});
+
+function browser(search) {
+  const jar = new Map();
+  const context = vm.createContext({
+    location: { protocol: 'https:', pathname: '/', search: search || '' },
+    dataLayer: [],
+    document: {
+      referrer: '',
+      get cookie() { return [...jar].map(([name, value]) => `${name}=${value}`).join('; '); },
+      set cookie(text) {
+        const [pair] = text.split(';');
+        const name = pair.slice(0, pair.indexOf('='));
+        if (/Max-Age=0/.test(text)) jar.delete(name);
+        else jar.set(name, pair.slice(name.length + 1));
+      },
+    },
+  });
+  context.window = context;
+  const run = (file) => vm.runInContext(readFileSync(path.join(__dirname, '..', file), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1]
+    .replaceAll('{{AFF 00 - config}}', '__config').replaceAll('{{DLV - ecommerce.transaction_id}}', '__orderId'), context);
+  vm.runInContext(`__config = (${readFileSync(path.join(__dirname, '..', 'gtm', '00-variable-config.js'), 'utf8')})();`, context);
+  run('gtm/01-library.html');
+  const consent = (state) => context.dataLayer.push(['consent', 'update', { ad_storage: state }]);
+  return { jar, context, run, consent };
+}
+
+test('tag 05 kasuje cookie po wycofaniu zgody, a po ponownej zgodzie ich nie rusza', () => {
+  for (const [updates, kept] of [[['denied'], false], [['denied', 'granted'], true], [[], true]]) {
+    const b = browser();
+    b.jar.set('_aff_path', 'partner_a~x');
+    b.jar.set('_aff_tx', 'example-1001');
+    updates.forEach(b.consent);
+    b.run('gtm/05-consent-revoke.html');
+    assert.deepEqual([...b.jar.keys()], kept ? ['_aff_path', '_aff_tx'] : []);
+  }
+});
+
+test('tag 02 zapisuje wejście ponownie, gdy po wycofaniu zgody klient zgodzi się na tej samej stronie', () => {
+  const b = browser('?utm_source=partner_a');
+  b.run('gtm/02-capture-touchpoint.html');
+  assert.ok(b.jar.has('_aff_path'));
+  b.consent('denied');
+  b.run('gtm/05-consent-revoke.html');
+  assert.equal(b.jar.has('_aff_path'), false);
+  b.consent('granted');
+  b.run('gtm/02-capture-touchpoint.html');
+  assert.match(b.jar.get('_aff_path'), /^partner_a~/);
+});
+
+test('tag 03 odróżnia zamówienia o długich ID różniących się końcówką', () => {
+  const b = browser();
+  b.jar.set('_aff_path', 'partner_a~' + Math.floor(Date.now() / 1000).toString(36));
+  const reasons = ['EXAMPLE-SHOP-ONLINE-ORDER-2026-12-0001', 'EXAMPLE-SHOP-ONLINE-ORDER-2026-12-0002', 'EXAMPLE-SHOP-ONLINE-ORDER-2026-12-0002'].map((id) => {
+    b.context.__orderId = id;
+    b.run('gtm/03-decide-winner.html');
+    return b.context.dataLayer.at(-1).aff.reason;
+  });
+  assert.deepEqual(reasons, ['ostatni_klik_partnera', 'ostatni_klik_partnera', 'duplikat_zamowienia']);
 });
 
 /*
