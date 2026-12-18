@@ -33,6 +33,30 @@ npm run simulate  # decyzje dla każdego partnera z configu → simulation/simul
 - Push na GitHub tylko na wyraźne polecenie.
 - Commity i PR-y: Conventional Commits po polsku w trybie rozkazującym, tytuł ≤ 72 znaki, prefiks `feat|fix|docs|refactor|test|ci|build|chore|perf|revert:` bez zakresu, bez stopek Claude'a; autor i committer `Piotr` z prywatnym e-mailem z `git config`.
 
+## Debugowanie na stronie pmdata.pl (tymczasowe, do usunięcia po teście)
+
+Piotr debuguje projekt w Podglądzie GTM i w DevTools na swojej stronie (Astro, repo `../personal-page`, tylko do odczytu), w nieopublikowanym kontenerze testowym z importu JSON. Pytania w stylu „co wkleić w konsolę” rozwiązuj z poniższych faktów, sprawdzonych w `src/layouts/BaseLayout.astro` i `src/data/events.ts` strony. Kontener GTM własnej strony ładuje się dopiero po zgodzie analitycznej, a kontener testowy trzeba na stronę dołożyć lokalnie (DevTools Local Overrides, plan jeszcze nie uruchomiony).
+
+- `gtag()` jest globalne i wrzuca do `dataLayer` obiekt `arguments`. `consent default` ustawia wszystko na `denied` poza `security_storage`.
+- `window.applyConsent({ analytics: true|false })` wysyła `gtag('consent','update', …)` z `ad_storage: 'denied'` zawsze, także po akceptacji, potem `{ event: 'cookie_consent_update' }` przy każdej zmianie, a `{ event: 'cookie_consent_analytics' }` tylko przy przejściu na zgodę analityczną. Wybór zapisuje baner w `localStorage` pod kluczem `consent` jako `{ analytics: true|false, ts, v: 1 }`.
+- Trigger `AFF 02 - consent update` w kontenerze testowym nasłuchuje `cookie_consent_update`. W configu testowym `ownHosts: ['pmdata.pl']` (w repo zostaje `example-shop.pl`).
+- Strona nie ma e-commerce, więc `purchase` i `ecommerce.transaction_id` pushuje się ręcznie. Zdarzenia strony (`email_click`, `linkedin_click` itd.) trafiają do `dataLayer` przez `pushEvent`, tylko gdy `window.analyticsGranted === true`; pełna lista w `EVENTS` w `src/data/events.ts`.
+- Parametry w adresie (`?utm_source=…`) strona zostawia; usuwa tylko hash na `/kalkulatory/`.
+- Przez baner `ad_storage` nigdy nie będzie `granted`, więc tagi 02, 03 i 04a się nie odpalą, a tag 05 skasuje ciasteczka. Zgodę trzeba dać ręcznie, a kliknięcie w banerze po tym ją cofa.
+
+Sekwencja testowa (incognito, adres `pmdata.pl/?utm_source=partner_a`):
+
+```js
+// 1. zgoda reklamowa i zdarzenie, które nasłuchuje tag 02 → powstaje _aff_path
+gtag('consent', 'update', { ad_storage: 'granted' }); dataLayer.push({ event: 'cookie_consent_update' })
+// 2. zakup → tag 03 wysyła do dataLayer aff_decision
+dataLayer.push({ event: 'purchase', ecommerce: { transaction_id: 'TEST-1' } })
+// 3. podgląd stanu
+document.cookie; dataLayer.filter(e => e.event === 'aff_decision'); window.affAttribution
+```
+
+Oczekiwany wynik: `aff_decision` z `winner: 'partner_a'`, a drugi `purchase` z tym samym ID daje `duplikat_zamowienia`. Tag 04a ładuje skrypt z nieistniejącej domeny przykładowej, a tag 06 ma zastępcze Measurement ID, więc błędy sieci dla nich są normalne.
+
 ## Następna iteracja
 
 Przeniesienie mechanizmu na server-side GTM: ciasteczko ustawiane nagłówkiem HTTP z serwera (dłuższe życie w Safari/ITP), decyzja i wysyłka do sieci po stronie serwera. Obecna wersja jest wyłącznie client-side — opis ograniczeń w README, sekcja „Ograniczenia”.
