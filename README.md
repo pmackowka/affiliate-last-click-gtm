@@ -19,9 +19,9 @@ Tagi Google Tag Managera (Custom HTML), które zapamiętują, od którego partne
 | [`AFF 05 - consent revoke`](gtm/05-consent-revoke.html) | `DOM Ready` albo event banera zgód, klient odmówił albo wycofał zgodę | Kasuje `_aff_path` i `_aff_tx`. |
 | `AFF 06 - GA4 affiliate_attribution` | `aff_decision`, bez warunku | Wysyła do GA4 event `affiliate_attribution` z `aff_order_id`, `aff_winner`, `aff_reason`, `aff_touch`, `aff_path`. Tag wyklikany w GTM, bez pliku. |
 
-Tagi `02`, `03` i `04x` działają tylko przy zgodzie `ad_storage`, ustawionej w GTM jako dodatkowa zgoda wymagana przez tag. Consent Mode musi startować z `ad_storage: denied`, bo zgodę nieustawioną GTM traktuje jako udzieloną.
+Tagi `02`, `03` i `04x` działają tylko przy zgodzie `ad_storage`, ustawionej w GTM jako dodatkowa zgoda wymagana przez tag. Tag `05` działa bez zgody, bo to on kasuje ciasteczka po jej wycofaniu. Consent Mode musi startować z `ad_storage: denied`, bo zgodę nieustawioną GTM traktuje jako udzieloną.
 
-Wszystkie tagi czytają zmienną `AFF 00 - config` z pliku [`gtm/00-variable-config.js`](gtm/00-variable-config.js), tam są partnerzy i ich okna atrybucji. Zmienne warstwy danych: `aff.order_id`, `aff.winner`, `aff.reason`, `aff.touch`, `aff.path`, `ecommerce.transaction_id`, `ecommerce.currency`.
+Tagi `02`, `03` i `05` czytają zmienną `AFF 00 - config` z pliku [`gtm/00-variable-config.js`](gtm/00-variable-config.js), tam są partnerzy i ich okna atrybucji. Zmienne warstwy danych: `aff.order_id`, `aff.winner`, `aff.reason`, `aff.touch`, `aff.path`, `ecommerce.transaction_id`, `ecommerce.currency`.
 
 Diagramy: [`uml-diagram.md`](uml-diagram.md) (sekwencja UML), [`bpmn-diagram.svg`](bpmn-diagram.svg) (proces, BPMN 2.0; źródło do otwarcia w [demo.bpmn.io](https://demo.bpmn.io): [`bpmn-diagram.bpmn`](bpmn-diagram.bpmn)), [schemat poglądowy trzech etapów](#schemat-poglądowy-trzy-etapy) na dole.
 
@@ -53,7 +53,7 @@ Wynik symulacji ([`simulation/simulation.csv`](simulation/simulation.csv)): ści
 
 - **Debug w przeglądarce:** `dataLayer.filter(e => e.event === 'aff_decision').pop()?.aff`.
 - **BigQuery:** skrypty w [`sql_dane_syntetyczne/`](sql_dane_syntetyczne/) działają na fikcyjnych zamówieniach w osobnym projekcie testowym; zapytania produkcyjne na prawdziwych danych nie były uruchomione, zrób dry-run.
-- Symulacja nie sprawdza zgód, triggerów ani tagów `04x` i `06`. Te trzy rzeczy ze zgodą sprawdź w Podglądzie GTM: po odmowie nie ma `_aff_path`, po akceptacji powstaje bez przeładowania, po wycofaniu znika.
+- Testy nie obejmują triggerów GTM, prawdziwego banera zgód ani tagów `04x` i `06`. Sprawdź je w Podglądzie GTM: po odmowie nie ma `_aff_path`, po akceptacji powstaje bez przeładowania, po wycofaniu znika.
 
 ## Ciasteczka
 
