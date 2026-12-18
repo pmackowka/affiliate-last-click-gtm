@@ -84,18 +84,19 @@ simulation/scenarios.js
   „klik Partnera A w dniu 0, zakup w dniu 31, oczekuję: brak”
       │
       ▼
-┌─ test/harness.js (atrapa przeglądarki) ───────────────┐
-│  location  = adres z utm_source                       │
-│  document  = referrer + cookies trzymane w Map        │
-│  Date      = 1 września + numer dnia × 24 h           │
-│                                                       │
-│  dzień 0   klik Partnera A  ──► tagi 01, 02           │
-│                                 zapis _aff_path       │
-│  dzień 29  wejście direct   ──► tagi 01, 02           │
-│                                 odświeżenie cookie    │
-│  dzień 31  zakup            ──► tagi 01, 02, 03       │
-│                                 03: minęło 31 > 30    │
-└───────────────────────────────────────────────────────┘
+┌─ test/harness.js (atrapa przeglądarki) ──────────────────────────────────────────┐
+│  location  = adres z utm_source                                                  │
+│  document  = referrer + cookies trzymane w Map                                   │
+│  Date      = 1 września + numer dnia × 24 h                                      │
+│                                                                                  │
+│  dzień 0   klik Partnera A  ──► 01-library.html                                  │
+│                                 02-capture-touchpoint.html (zapis _aff_path)     │
+│  dzień 29  wejście direct   ──► 01-library.html                                  │
+│                                 02-capture-touchpoint.html (odświeżenie cookie)  │
+│  dzień 31  zakup            ──► 01-library.html                                  │
+│                                 02-capture-touchpoint.html                       │
+│                                 03-decide-winner.html (minęło 31 > 30)           │
+└──────────────────────────────────────────────────────────────────────────────────┘
       │  winner: brak
       │  reason: okno_partnera_wygaslo
       ▼

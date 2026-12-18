@@ -50,7 +50,9 @@ simulation/scenarios.js
       ▼
 ┌─ simulation/simulate.js ──────────────────────────────────┐
 │  1. runScenario(S02)  ──►  test/harness.js                │
-│                            odpala tagi 01, 02, 03         │
+│                            odpala 01-library.html,        │
+│                            02-capture-touchpoint.html,    │
+│                            03-decide-winner.html          │
 │                                                           │
 │  2. odbiera decyzję   ◄──  winner: partner_b              │
 │                            reason: ostatni_klik_partnera  │

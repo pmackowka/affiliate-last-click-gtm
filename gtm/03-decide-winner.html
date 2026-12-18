@@ -45,7 +45,7 @@
 GTM: zdarzenie purchase, ad_storage = granted
       │
       ▼
-┌─ AFF 03 - decide winner ──────────────────────────────────┐
+┌─ 03-decide-winner.html ───────────────────────────────────┐
 │  przykład: zamówienie EXAMPLE-1001, 17 grudnia            │
 │  cookie:   partner_a (16 grudnia), partner_b (17 grudnia) │
 │                                                           │
@@ -62,7 +62,7 @@ GTM: zdarzenie purchase, ad_storage = granted
 dataLayer: aff_decision
   winner: partner_b, reason: ostatni_klik_partnera
       │
-      ├──► AFF 04b: pixel Partnera B wysyła konwersję
-      ├──► AFF 04a: pixel Partnera A milczy
-      └──► AFF 06:  GA4 affiliate_attribution
+      ├──► 04-partner-purchase-example.html, wersja B: pixel Partnera B wysyła konwersję
+      ├──► 04-partner-purchase-example.html, wersja A: pixel Partnera A milczy
+      └──► GA4 affiliate_attribution (tag wyklikany w GTM, bez pliku)
 -->
