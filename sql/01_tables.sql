@@ -1,9 +1,4 @@
--- Tabele referencyjne rozliczeń z partnerami.
--- Podmień `your-project` i `affiliate` na swój projekt i dataset. Uruchom raz.
-
--- Zamówienia z backendu sklepu — JEDYNE źródło prawdy o przychodzie, zwrotach i anulacjach.
--- GA4 mówi, kto wygrał atrybucję; ile zapłacić, mówi backend.
-CREATE TABLE IF NOT EXISTS `your-project.affiliate.orders` (
+CREATE TABLE IF NOT EXISTS `your-project.affiliate.orders` ( -- zamówienia z backendu sklepu: jedyne źródło prawdy o przychodzie, zwrotach i anulacjach (GA4 mówi, kto wygrał, a ile zapłacić, mówi backend)
   order_id         STRING    NOT NULL,  -- to samo ID co ecommerce.transaction_id w dataLayer
   order_ts         TIMESTAMP NOT NULL,
   revenue          NUMERIC   NOT NULL,  -- brutto z wysyłką, w walucie zamówienia
@@ -16,7 +11,7 @@ CREATE TABLE IF NOT EXISTS `your-project.affiliate.orders` (
 );
 
 -- Warunki umów. Wersjonowane datami, bo stawki zmieniają się w trakcie współpracy.
-CREATE TABLE IF NOT EXISTS `your-project.affiliate.partner_contracts` (
+CREATE TABLE IF NOT EXISTS `your-project.affiliate.partner_contracts` ( -- warunki umów wersjonowane datami, bo stawki zmieniają się w trakcie współpracy
   partner_id              STRING  NOT NULL,
   valid_from              DATE    NOT NULL,
   valid_to                DATE,
@@ -25,7 +20,7 @@ CREATE TABLE IF NOT EXISTS `your-project.affiliate.partner_contracts` (
 );
 
 -- Wynik atrybucji per zamówienie — budowany skryptem 02, czytany przez 03 i 05.
-CREATE TABLE IF NOT EXISTS `your-project.affiliate.order_attribution` (
+CREATE TABLE IF NOT EXISTS `your-project.affiliate.order_attribution` ( -- wynik atrybucji na zamówienie: budowany przez 02, czytany przez 03 i 05
   order_id          STRING  NOT NULL,
   order_date        DATE    NOT NULL,
   is_new_customer   BOOL    NOT NULL,
@@ -37,3 +32,24 @@ CREATE TABLE IF NOT EXISTS `your-project.affiliate.order_attribution` (
   decision_path     STRING
 )
 PARTITION BY order_date;
+
+/*
+BigQuery (konsola albo `bq query`), jednorazowo, po podmianie `your-project` i `affiliate`
+      │
+      ▼
+┌─ sql/01_tables.sql ───────────────────────────────────────┐
+│  CREATE TABLE IF NOT EXISTS, więc drugie uruchomienie     │
+│  niczego nie psuje i niczego nie zmienia                  │
+│                                                           │
+│  orders              backend: 1 wiersz = 1 zamówienie     │
+│  partner_contracts   umowy: stawki od daty do daty        │
+│  order_attribution   wynik 02: kto dostał zamówienie      │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+przykład po uruchomieniu: puste tabele w datasecie `affiliate`
+      │
+      ├── 02 wstawia do order_attribution zamówienia z okresu
+      ├── 03 łączy je z partner_contracts i liczy prowizję
+      └── 05 sprawdza, czy liczby się zgadzają
+*/
