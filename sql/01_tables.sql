@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `your-project.affiliate.orders` ( -- zamówienia z backendu sklepu: jedyne źródło prawdy o przychodzie, zwrotach i anulacjach (GA4 mówi, kto wygrał, a ile zapłacić, mówi backend)
+CREATE TABLE IF NOT EXISTS `your-project.affiliate.oltp_orders` ( -- zamówienia z backendu sklepu: jedyne źródło prawdy o przychodzie, zwrotach i anulacjach (GA4 mówi, kto wygrał, a ile zapłacić, mówi backend)
   order_id         STRING    NOT NULL,  -- to samo ID co ecommerce.transaction_id w dataLayer
   order_ts         TIMESTAMP NOT NULL,
   revenue          NUMERIC   NOT NULL,  -- brutto z wysyłką, w walucie zamówienia
@@ -41,7 +41,7 @@ BigQuery (konsola albo `bq query`), jednorazowo, po podmianie `your-project` i `
 │  CREATE TABLE IF NOT EXISTS, więc drugie uruchomienie     │
 │  niczego nie psuje i niczego nie zmienia                  │
 │                                                           │
-│  orders              backend: 1 wiersz = 1 zamówienie     │
+│  oltp_orders         backend: 1 wiersz = 1 zamówienie     │
 │  partner_contracts   umowy: stawki od daty do daty        │
 │  order_attribution   wynik 02: kto dostał zamówienie      │
 └───────────────────────────────────────────────────────────┘

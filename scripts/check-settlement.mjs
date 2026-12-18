@@ -36,7 +36,7 @@ attribution = `${declarations}${createTempTable('order_attribution', query.trim(
 const settlement = useTempTables(swap(read('03_settlement.sql'), /^SELECT$/m, 'CREATE TEMP TABLE settlement AS\nSELECT'));
 
 // EXAMPLE-1001 to przykład z README. EXAMPLE-2001 i 2002: te same kwoty i stawka, dwie waluty.
-const orders = createTempTable('orders', `SELECT * FROM UNNEST([
+const oltpOrders = createTempTable('oltp_orders', `SELECT * FROM UNNEST([
   STRUCT('EXAMPLE-1001', TIMESTAMP '2026-09-10 12:00:00+00', NUMERIC '250', NUMERIC '20', 'PLN', TRUE,
          'web', 'partially_returned', NUMERIC '80'),
   ('EXAMPLE-2001', TIMESTAMP '2026-09-11 12:00:00+00', 100, 0, 'PLN', TRUE, 'web', 'paid', NULL),
@@ -79,7 +79,7 @@ AS 'rozliczenie niezgodne z oczekiwanym';
 `;
 
 // Bloki BEGIN…END, bo DECLARE z plików 02 i 03 musi otwierać skrypt albo blok.
-const script = [orders, contracts, events, `BEGIN\n${attribution}\nEND;`, `BEGIN\n${settlement}\nEND;`, checks].join('\n');
+const script = [oltpOrders, contracts, events, `BEGIN\n${attribution}\nEND;`, `BEGIN\n${settlement}\nEND;`, checks].join('\n');
 
 if (script.includes('`your-project.')) throw new Error('W skrypcie została prawdziwa referencja do tabeli');
 process.stdout.write(script);

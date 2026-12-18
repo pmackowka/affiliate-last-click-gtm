@@ -28,7 +28,7 @@ WITH ga4 AS (
 )
 SELECT g.order_id
 FROM ga4 g
-LEFT JOIN `your-project.affiliate.orders` o ON o.order_id = g.order_id
+LEFT JOIN `your-project.affiliate.oltp_orders` o ON o.order_id = g.order_id
 WHERE o.order_id IS NULL;
 
 -- 3. Rozkład powodów decyzji. `duplikat_zamowienia` powinien być mały; duży = strona podziękowania

@@ -46,7 +46,7 @@ orders AS (
     sales_channel,
     currency,
     revenue - shipping - IFNULL(returned_amount, 0) AS commission_base
-  FROM `your-project.affiliate.orders`
+  FROM `your-project.affiliate.oltp_orders`
   WHERE DATE(order_ts, tz) BETWEEN period_start AND period_end
     AND status != 'cancelled'
 )
