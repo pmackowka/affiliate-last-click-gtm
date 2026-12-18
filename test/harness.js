@@ -1,7 +1,3 @@
-// Po co: To udawana przeglądarka do testów: ma cookies, adres strony, referrer i zegar, który można przestawić o 30 dni do przodu.
-// Wczytuje te same pliki, które wklejasz do GTM, i odpala tagi `01` i `02` na każdej odsłonie, a przy zakupie jeszcze `03`.
-// Oddaje dwie rzeczy: ścieżkę z cookie sprzed zakupu i decyzję, kto wygrał.
-
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');

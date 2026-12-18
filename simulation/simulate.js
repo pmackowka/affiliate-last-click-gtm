@@ -1,7 +1,3 @@
-// Po co: Ten plik przepuszcza wszystkie scenariusze przez harness i zapisuje wynik do `simulation/simulation.csv`, po jednym wierszu na scenariusz.
-// W wierszu jest droga klienta i to, co tag wysłałby do GA4: zwycięzca, powód i ścieżka.
-// Odpalasz go przez `npm run simulate`, a `npm test` używa tej samej funkcji, żeby sprawdzić, czy CSV jest aktualny.
-
 const fs = require('node:fs');
 const path = require('node:path');
 const { runScenario } = require('../test/harness');

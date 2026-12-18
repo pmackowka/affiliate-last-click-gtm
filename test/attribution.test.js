@@ -1,7 +1,3 @@
-// Po co: Ten plik testuje pojedyncze funkcje z `gtm/01-library.html`: rozpoznanie źródła, ścieżkę w cookie, wybór zwycięzcy i zapis cookie.
-// Każdy test podaje funkcji małe wejście, np. adres z `utm_source=partner_b`, i sprawdza, co z niej wyszło.
-// Odpalasz go przez `npm test`, lokalnie albo w CI.
-
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');

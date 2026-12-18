@@ -1,7 +1,3 @@
-// Po co: Ten plik przepuszcza każdy scenariusz z `simulation/scenarios.js` przez tagi GTM i sprawdza trzy rzeczy: ścieżkę w cookie, zwycięzcę i powód.
-// Jeden scenariusz to jeden test, a w jego nazwie widzisz oczekiwanego zwycięzcę i powód.
-// Ostatni test pilnuje, że `simulation.csv` w repo jest aktualny.
-
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

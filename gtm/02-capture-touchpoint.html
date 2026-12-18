@@ -1,9 +1,4 @@
 <!--
-  Po co: Ten tag zapisuje w cookie `_aff_path`, skąd klient wszedł na stronę, np. z linku Partnera A.
-  Odpala się na każdej odsłonie i zaraz po zmianie zgody, ale tylko przy zgodzie `ad_storage`.
-  Gdy jest nowe źródło, dopisuje je na koniec ścieżki, a gdy go nie ma, zapisuje tę samą ścieżkę jeszcze raz, żeby Safari jej nie skasowało.
-  Nikogo nie wybiera, zwycięzcę liczy dopiero tag 03 przy zakupie.
-
   GTM → Tag „Niestandardowy kod HTML”, nazwa: `AFF 02 - capture touchpoint`.
   Wyzwalacze: `AFF 02 - DOM Ready` ORAZ `AFF 02 - consent update`.
   Ustawienia zgody: „Wymagaj dodatkowej zgody” → ad_storage.

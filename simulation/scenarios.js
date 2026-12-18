@@ -1,7 +1,3 @@
-// Po co: To lista historii klientów razem z odpowiedzią, jaka ma wyjść.
-// Każda ma kroki (`steps`: którego dnia i skąd klient wszedł), dzień zakupu (`buyDay`) i oczekiwany wynik (`cookie`, `winner`, `reason`).
-// Na przykład S06 czytasz tak: dzień 0 klik Partnera A, dzień 1 klik w Google Ads, zakup, nie wygrywa nikt, powód `non_partner_last_click`.
-
 const partner = (name) => ({ label: `klik ${name}`, search: `?utm_source=${name}&utm_medium=affiliate`, referrer: `https://${name}.example/offer` });
 const google = { label: 'Google organic', search: '', referrer: 'https://www.google.pl/' };
 const direct = { label: 'wejście bezpośrednie', search: '', referrer: '' };
