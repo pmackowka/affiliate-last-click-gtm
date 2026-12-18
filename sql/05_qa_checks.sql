@@ -31,7 +31,7 @@ FROM ga4 g
 LEFT JOIN `your-project.affiliate.orders` o ON o.order_id = g.order_id
 WHERE o.order_id IS NULL;
 
--- 3. Rozkład powodów decyzji. `duplicate_transaction` powinien być mały; duży = strona podziękowania
+-- 3. Rozkład powodów decyzji. `duplikat_zamowienia` powinien być mały; duży = strona podziękowania
 --    pushuje `purchase` przy każdym wejściu.
 SELECT decision_reason, COUNT(*) AS orders
 FROM `your-project.affiliate.order_attribution`

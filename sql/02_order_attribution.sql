@@ -4,7 +4,7 @@
 -- Hierarchia przypisania (jedno zamówienie = jedna ścieżka, nigdy dwie):
 --   1. kanał inny niż web                          → out_of_scope (poza atrybucją i pulą),
 --   2. jest decyzja z tagu (była zgoda ad_storage) → wynik ciasteczka, także „nikt z partnerów”
---      (w tym no_touchpoints i only_navigational — zgoda była, kliknięcia partnera brak),
+--      (w tym brak_wejsc i tylko_wyszukiwarki — zgoda była, kliknięcia partnera brak),
 --   3. brak decyzji                                → unattributed (brak zgody = brak prowizji).
 -- Kody rabatowe nie są metodą przypisania — sklep ich nie używa w programie partnerskim.
 
@@ -34,7 +34,7 @@ first_decision AS (
   SELECT order_id, winner, reason, path
   FROM decisions
   WHERE order_id IS NOT NULL
-    AND reason != 'duplicate_transaction'
+    AND reason != 'duplikat_zamowienia'
   QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY event_timestamp) = 1
 ),
 
@@ -57,10 +57,10 @@ SELECT
   o.is_new_customer,
   GREATEST(o.commission_base, 0) AS commission_base,
   o.currency,
-  IF(o.sales_channel = 'web' AND d.order_id IS NOT NULL, NULLIF(d.winner, 'none'), NULL) AS partner_id,
+  IF(o.sales_channel = 'web' AND d.order_id IS NOT NULL, NULLIF(d.winner, 'brak'), NULL) AS partner_id,
   CASE
     WHEN o.sales_channel != 'web'                      THEN 'out_of_scope'
-    WHEN d.order_id IS NOT NULL AND d.winner != 'none' THEN 'cookie_last_click'
+    WHEN d.order_id IS NOT NULL AND d.winner != 'brak' THEN 'cookie_last_click'
     WHEN d.order_id IS NOT NULL                        THEN 'cookie_no_partner'
     ELSE 'unattributed'
   END AS method,

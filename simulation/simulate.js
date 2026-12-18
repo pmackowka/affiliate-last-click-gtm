@@ -33,7 +33,7 @@ function buildCsv() {
 
 if (require.main === module) {
   fs.writeFileSync(OUTPUT, buildCsv());
-  for (const row of scenarios.map(simulate)) console.log(`${row.scenario_id}  ${row.aff_winner.padEnd(13)}  ${row.aff_reason.padEnd(22)}  ${row.scenario}`);
+  for (const row of scenarios.map(simulate)) console.log(`${row.scenario_id}  ${row.aff_winner.padEnd(13)}  ${row.aff_reason.padEnd(28)}  ${row.scenario}`);
   console.log(`Zapisano ${scenarios.length} wierszy → simulation/simulation.csv`);
 }
 
@@ -48,23 +48,23 @@ simulation/scenarios.js
   „dzień 0: klik partner_a, dzień 2: klik partner_b, dzień 2: zakup”
       │
       ▼
-┌─ simulation/simulate.js ────────────────────────────────┐
-│  1. runScenario(S02)  ──►  test/harness.js              │
-│                            odpala tagi 01, 02, 03       │
-│                                                         │
-│  2. odbiera decyzję   ◄──  winner: partner_b            │
-│                            reason: partner_last_click   │
-│                            path:   partner_a>partner_b  │
-│                                                         │
-│  3. simulate()        ──►  wiersz: droga klienta        │
-│                            + decyzja                    │
-│                                                         │
-│  4. buildCsv()        ──►  nagłówek + wszystkie wiersze │
-└─────────────────────────────────────────────────────────┘
+┌─ simulation/simulate.js ──────────────────────────────────┐
+│  1. runScenario(S02)  ──►  test/harness.js                │
+│                            odpala tagi 01, 02, 03         │
+│                                                           │
+│  2. odbiera decyzję   ◄──  winner: partner_b              │
+│                            reason: ostatni_klik_partnera  │
+│                            path:   partner_a>partner_b    │
+│                                                           │
+│  3. simulate()        ──►  wiersz: droga klienta          │
+│                            + decyzja                      │
+│                                                           │
+│  4. buildCsv()        ──►  nagłówek + wszystkie wiersze   │
+└───────────────────────────────────────────────────────────┘
       │
       ├── npm run simulate  ──►  nadpisuje simulation.csv
       │                          i wypisuje wyniki w terminalu:
-      │                          S02  partner_b  partner_last_click
+      │                          S02  partner_b  ostatni_klik_partnera
       │
       └── npm test          ──►  niczego nie zapisuje, porównuje
                                  buildCsv() z plikiem na dysku,

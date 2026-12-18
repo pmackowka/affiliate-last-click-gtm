@@ -101,13 +101,13 @@ test('clearPathOnPurchase działa per partner', () => {
 test('powrót z appleid.apple.com nie jest nowym źródłem, wygrywa partner', () => {
   const path = api.appendTouch([], 'partner_a', T0, cfg);
   assert.equal(api.classifyLanding({ search: '', referrer: 'https://appleid.apple.com/' }, cfg), null);
-  assert.deepEqual(api.decideWinner(path, T0 + 600, cfg), { winner: 'partner_a', reason: 'partner_last_click', touch: 'partner_a' });
+  assert.deepEqual(api.decideWinner(path, T0 + 600, cfg), { winner: 'partner_a', reason: 'ostatni_klik_partnera', touch: 'partner_a' });
 });
 
 test('same wejścia z wyszukiwarek nie dają zwycięzcy', () => {
   let path = api.appendTouch([], 'organic.google', T0, cfg);
   path = api.appendTouch(path, 'organic.bing', T0 + DAY, cfg);
-  assert.deepEqual(api.decideWinner(path, T0 + 2 * DAY, cfg), { winner: null, reason: 'only_navigational', touch: '' });
+  assert.deepEqual(api.decideWinner(path, T0 + 2 * DAY, cfg), { winner: null, reason: 'tylko_wyszukiwarki', touch: '' });
 });
 
 test('pathLabel mieści się w 100 znakach i zachowuje ostatnie wejście', () => {
@@ -150,7 +150,8 @@ test/attribution.test.js
 │  2. classifyLanding(referrer: appleid.apple.com)          │
 │        ──► null, bo host jest w passThroughHosts          │
 │  3. decideWinner(ścieżka, T0 + 10 minut)                  │
-│        ──► winner: partner_a, reason: partner_last_click  │
+│        ──► winner: partner_a                              │
+│            reason: ostatni_klik_partnera                  │
 └───────────────────────────────────────────────────────────┘
       │
       ├── wynik taki jak w assert ──► ✅ test zielony

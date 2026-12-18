@@ -13,8 +13,8 @@ Tagi Google Tag Managera (Custom HTML), które zapamiętują, od którego partne
 | | `DOM Ready`, wejście bezpośrednie, koszyk, powrót z bramki płatności, banku albo poczty | Źródła nie dopisuje, tylko odświeża istniejące `_aff_path`. |
 | | Event banera zgód (np. `OneTrustGroupsUpdated`), zgoda dana na tej stronie | Zapisuje wejście, którego nie mógł zapisać na `DOM Ready`, bo nie było jeszcze zgody. |
 | [`AFF 03 - decide winner`](gtm/03-decide-winner.html) | `purchase`, ostatnie źródło to partner w swoim oknie atrybucji | Wysyła do dataLayer `aff_decision` z `winner` = ID partnera. Wyszukiwarki organiczne po drodze pomija. |
-| | `purchase`, partner po oknie albo ostatnie źródło to inny kanał | Wysyła `aff_decision` z `winner` = `none`. Do starszego partnera się nie cofa. |
-| | `purchase`, to samo zamówienie drugi raz | Wysyła `aff_decision` z `winner` = `none` i powodem `duplicate_transaction`. |
+| | `purchase`, partner po oknie albo ostatnie źródło to inny kanał | Wysyła `aff_decision` z `winner` = `brak`. Do starszego partnera się nie cofa. |
+| | `purchase`, to samo zamówienie drugi raz | Wysyła `aff_decision` z `winner` = `brak` i powodem `duplikat_zamowienia`. |
 | [`AFF 04x - <Partner>`](gtm/04-partner-purchase-example.html) | `aff_decision` i warunek `aff.winner` = ID partnera | Powiadamia sieć zwycięzcy o sprzedaży. Osobny tag na każdego partnera, kod dostarcza sieć. |
 | [`AFF 05 - consent revoke`](gtm/05-consent-revoke.html) | `DOM Ready` albo event banera zgód, klient odmówił albo wycofał zgodę | Kasuje `_aff_path` i `_aff_tx`. |
 | `AFF 06 - GA4 affiliate_attribution` | `aff_decision`, bez warunku | Wysyła do GA4 event `affiliate_attribution` z `aff_order_id`, `aff_winner`, `aff_reason`, `aff_touch`, `aff_path`. Tag wyklikany w GTM, bez pliku. |
@@ -47,9 +47,9 @@ Wynik symulacji ([`simulation/simulation.csv`](simulation/simulation.csv)): ści
 
 | Ścieżka | `aff_winner` | `aff_reason` | `aff_path` |
 |---|---|---|---|
-| Partner A → Partner B → zakup | `partner_b` | `partner_last_click` | `partner_a>partner_b` |
-| Partner A → Google Ads → zakup | `none` | `non_partner_last_click` | `partner_a>google-ads` |
-| Partner D → zakup po 10 dniach, okno 7 dni | `none` | `partner_window_expired` | `partner_d` |
+| Partner A → Partner B → zakup | `partner_b` | `ostatni_klik_partnera` | `partner_a>partner_b` |
+| Partner A → Google Ads → zakup | `brak` | `ostatni_klik_spoza_partnerow` | `partner_a>google-ads` |
+| Partner D → zakup po 10 dniach, okno 7 dni | `brak` | `okno_partnera_wygaslo` | `partner_d` |
 
 - **Debug w przeglądarce:** `dataLayer.filter(e => e.event === 'aff_decision').pop()?.aff`.
 - **BigQuery:** `npm run check:sql` sprawdza `sql/01`–`03` na fikcyjnych zamówieniach; na prawdziwych danych zapytania nie były uruchomione, zrób dry-run.

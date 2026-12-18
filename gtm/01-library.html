@@ -155,19 +155,19 @@
   }
 
   function decideWinner(path, now, cfg) {
-    if (!path.length) return { winner: null, reason: 'no_touchpoints', touch: '' };
+    if (!path.length) return { winner: null, reason: 'brak_wejsc', touch: '' };
     for (var i = path.length - 1; i >= 0; i--) {
       var tp = path[i];
       if (isNavigationalToken(tp.t, cfg)) continue;
       var partnerId = partnerForToken(tp.t, cfg);
-      if (!partnerId) return { winner: null, reason: 'non_partner_last_click', touch: tp.t };
+      if (!partnerId) return { winner: null, reason: 'ostatni_klik_spoza_partnerow', touch: tp.t };
       var windowDays = cfg.partners[partnerId].windowDays || 30;
       if (now - tp.ts > windowDays * DAY) {
-        return { winner: null, reason: 'partner_window_expired', touch: tp.t };
+        return { winner: null, reason: 'okno_partnera_wygaslo', touch: tp.t };
       }
-      return { winner: partnerId, reason: 'partner_last_click', touch: tp.t };
+      return { winner: partnerId, reason: 'ostatni_klik_partnera', touch: tp.t };
     }
-    return { winner: null, reason: 'only_navigational', touch: '' };
+    return { winner: null, reason: 'tylko_wyszukiwarki', touch: '' };
   }
 
   function pathLabel(path) {

@@ -57,7 +57,7 @@ SELECT
   1 AS event_timestamp,
   [STRUCT('aff_order_id' AS key, STRUCT(order_id AS string_value) AS value),
    STRUCT('aff_winner', STRUCT(winner)),
-   STRUCT('aff_reason', STRUCT('partner_last_click')),
+   STRUCT('aff_reason', STRUCT('ostatni_klik_partnera')),
    STRUCT('aff_path', STRUCT(path))] AS event_params
 FROM UNNEST([
   STRUCT('EXAMPLE-1001' AS order_id, 'partner_b' AS winner, 'partner_a|partner_b' AS path),

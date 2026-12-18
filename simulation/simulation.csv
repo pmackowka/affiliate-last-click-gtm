@@ -1,37 +1,37 @@
 scenario_id,scenario,journey,aff_order_id,aff_winner,aff_reason,aff_touch,aff_path
-S01,Partner A → zakup,dzień 0: klik partner_a → dzień 0: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a
-S02,Partner A → Partner B → zakup,dzień 0: klik partner_a → dzień 2: klik partner_b → dzień 2: zakup,EXAMPLE-1001,partner_b,partner_last_click,partner_b,partner_a>partner_b
-S03,Partner A → Google organic (nazwa sklepu) → zakup,dzień 0: klik partner_a → dzień 1: Google organic → dzień 1: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a>organic.google
-S04,Partner A → Google → Google → zakup,dzień 0: klik partner_a → dzień 1: Google organic → dzień 3: Google organic → dzień 3: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a>organic.google
-S05,Partner B → bramka płatności (powrót z PayU) → zakup,dzień 0: klik partner_b → dzień 0: powrót z PayU → dzień 0: zakup,EXAMPLE-1001,partner_b,partner_last_click,partner_b,partner_b
-S06,Partner A → Google Ads (gclid) → zakup,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 1: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_a>google-ads
-S07,Partner C → newsletter → zakup,dzień 0: klik partner_c → dzień 4: newsletter → dzień 4: zakup,EXAMPLE-1001,none,non_partner_last_click,newsletter,partner_c>newsletter
-S08,Retargeting A (klik w reklamę) → zakup,dzień 0: klik Retargeting A → dzień 0: zakup,EXAMPLE-1001,retargeting_a,partner_last_click,retargeting_a,retargeting_a
-S09,Partner A → Retargeting B (klik) → zakup,dzień 0: klik partner_a → dzień 2: klik Retargeting B → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,retargeting_b,partner_a>retargeting_b
-S10,Partner D → po 10 dniach wejście bezpośrednie → zakup (okno 7 dni),dzień 0: klik partner_d → dzień 10: wejście bezpośrednie → dzień 10: zakup,EXAMPLE-1001,none,partner_window_expired,partner_d,partner_d
-S11,Partner A → wejście bezpośrednie (wpisany adres) → zakup,dzień 0: klik partner_a → dzień 5: wejście bezpośrednie → dzień 5: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a
-S12,Partner B → link w poczcie webowej (Gmail) → zakup,dzień 0: klik partner_b → dzień 1: link z Gmaila → dzień 1: zakup,EXAMPLE-1001,partner_b,partner_last_click,partner_b,partner_b
-S13,Partner A → artykuł na blogu (referral) → zakup,dzień 0: klik partner_a → dzień 2: artykuł na blogu → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,some-blog.example,partner_a>some-blog.example
-S14,Porównywarka bez UTM (rozpoznana po referrerze) → zakup,dzień 0: porównywarka bez UTM → dzień 0: zakup,EXAMPLE-1001,partner_d,partner_last_click,comparison-d.example,comparison-d.example
-S15,Partner A → Google Ads → ponownie Partner A → zakup,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 3: klik partner_a → dzień 3: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a>google-ads>partner_a
-S16,Partner A → 3DS banku spoza listy (powrót na stronę podziękowania) → zakup,dzień 0: klik partner_a → dzień 0: powrót z 3DS banku → dzień 0: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a
-S17,Partner B → link w aplikacji Gmail na Androidzie → zakup,dzień 0: klik partner_b → dzień 1: link z aplikacji Gmail → dzień 1: zakup,EXAMPLE-1001,partner_b,partner_last_click,partner_b,partner_b
-S18,Partner A → aplikacja Google na Androidzie (nazwa sklepu) → zakup,dzień 0: klik partner_a → dzień 2: aplikacja Google → dzień 2: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a>organic.google
-S19,Partner A → koszyk otwarty z linku Partnera B → zakup,dzień 0: klik partner_a → dzień 1: klik partner_b prosto do koszyka → dzień 1: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a
-S20,Zakup bez żadnego zapisanego wejścia,dzień 0: zakup,EXAMPLE-1001,none,no_touchpoints,,
-S21,Partner A → zakup → ten sam zakup zgłoszony drugi raz,"dzień 0: klik partner_a → dzień 0: zakup, potem ten sam zakup drugi raz",EXAMPLE-1001,none,duplicate_transaction,,partner_a
-S22,partner_a: klik partnera i zakup,dzień 0: klik partner_a → dzień 1: zakup,EXAMPLE-1001,partner_a,partner_last_click,partner_a,partner_a
-S23,partner_a: zakup dzień po oknie atrybucji,dzień 0: klik partner_a → dzień 29: wejście bezpośrednie → dzień 31: zakup,EXAMPLE-1001,none,partner_window_expired,partner_a,partner_a
-S24,partner_a: po partnerze klik w Google Ads,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_a>google-ads
-S25,partner_b: klik partnera i zakup,dzień 0: klik partner_b → dzień 1: zakup,EXAMPLE-1001,partner_b,partner_last_click,partner_b,partner_b
-S26,partner_b: zakup dzień po oknie atrybucji,dzień 0: klik partner_b → dzień 29: wejście bezpośrednie → dzień 31: zakup,EXAMPLE-1001,none,partner_window_expired,partner_b,partner_b
-S27,partner_b: po partnerze klik w Google Ads,dzień 0: klik partner_b → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_b>google-ads
-S28,partner_c: klik partnera i zakup,dzień 0: klik partner_c → dzień 1: zakup,EXAMPLE-1001,partner_c,partner_last_click,partner_c,partner_c
-S29,partner_c: zakup dzień po oknie atrybucji,dzień 0: klik partner_c → dzień 13: wejście bezpośrednie → dzień 15: zakup,EXAMPLE-1001,none,partner_window_expired,partner_c,partner_c
-S30,partner_c: po partnerze klik w Google Ads,dzień 0: klik partner_c → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_c>google-ads
-S31,partner_d: klik partnera i zakup,dzień 0: klik partner_d → dzień 1: zakup,EXAMPLE-1001,partner_d,partner_last_click,partner_d,partner_d
-S32,partner_d: zakup dzień po oknie atrybucji,dzień 0: klik partner_d → dzień 6: wejście bezpośrednie → dzień 8: zakup,EXAMPLE-1001,none,partner_window_expired,partner_d,partner_d
-S33,partner_d: po partnerze klik w Google Ads,dzień 0: klik partner_d → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,partner_d>google-ads
-S34,retargeting_a: klik partnera i zakup,dzień 0: klik retargeting_a → dzień 1: zakup,EXAMPLE-1001,retargeting_a,partner_last_click,retargeting_a,retargeting_a
-S35,retargeting_a: zakup dzień po oknie atrybucji,dzień 0: klik retargeting_a → dzień 6: wejście bezpośrednie → dzień 8: zakup,EXAMPLE-1001,none,partner_window_expired,retargeting_a,retargeting_a
-S36,retargeting_a: po partnerze klik w Google Ads,dzień 0: klik retargeting_a → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,none,non_partner_last_click,google-ads,retargeting_a>google-ads
+S01,Partner A → zakup,dzień 0: klik partner_a → dzień 0: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a
+S02,Partner A → Partner B → zakup,dzień 0: klik partner_a → dzień 2: klik partner_b → dzień 2: zakup,EXAMPLE-1001,partner_b,ostatni_klik_partnera,partner_b,partner_a>partner_b
+S03,Partner A → Google organic (nazwa sklepu) → zakup,dzień 0: klik partner_a → dzień 1: Google organic → dzień 1: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a>organic.google
+S04,Partner A → Google → Google → zakup,dzień 0: klik partner_a → dzień 1: Google organic → dzień 3: Google organic → dzień 3: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a>organic.google
+S05,Partner B → bramka płatności (powrót z PayU) → zakup,dzień 0: klik partner_b → dzień 0: powrót z PayU → dzień 0: zakup,EXAMPLE-1001,partner_b,ostatni_klik_partnera,partner_b,partner_b
+S06,Partner A → Google Ads (gclid) → zakup,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 1: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,google-ads,partner_a>google-ads
+S07,Partner C → newsletter → zakup,dzień 0: klik partner_c → dzień 4: newsletter → dzień 4: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,newsletter,partner_c>newsletter
+S08,Retargeting A (klik w reklamę) → zakup,dzień 0: klik Retargeting A → dzień 0: zakup,EXAMPLE-1001,retargeting_a,ostatni_klik_partnera,retargeting_a,retargeting_a
+S09,Partner A → Retargeting B (klik) → zakup,dzień 0: klik partner_a → dzień 2: klik Retargeting B → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,retargeting_b,partner_a>retargeting_b
+S10,Partner D → po 10 dniach wejście bezpośrednie → zakup (okno 7 dni),dzień 0: klik partner_d → dzień 10: wejście bezpośrednie → dzień 10: zakup,EXAMPLE-1001,brak,okno_partnera_wygaslo,partner_d,partner_d
+S11,Partner A → wejście bezpośrednie (wpisany adres) → zakup,dzień 0: klik partner_a → dzień 5: wejście bezpośrednie → dzień 5: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a
+S12,Partner B → link w poczcie webowej (Gmail) → zakup,dzień 0: klik partner_b → dzień 1: link z Gmaila → dzień 1: zakup,EXAMPLE-1001,partner_b,ostatni_klik_partnera,partner_b,partner_b
+S13,Partner A → artykuł na blogu (referral) → zakup,dzień 0: klik partner_a → dzień 2: artykuł na blogu → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,some-blog.example,partner_a>some-blog.example
+S14,Porównywarka bez UTM (rozpoznana po referrerze) → zakup,dzień 0: porównywarka bez UTM → dzień 0: zakup,EXAMPLE-1001,partner_d,ostatni_klik_partnera,comparison-d.example,comparison-d.example
+S15,Partner A → Google Ads → ponownie Partner A → zakup,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 3: klik partner_a → dzień 3: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a>google-ads>partner_a
+S16,Partner A → 3DS banku spoza listy (powrót na stronę podziękowania) → zakup,dzień 0: klik partner_a → dzień 0: powrót z 3DS banku → dzień 0: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a
+S17,Partner B → link w aplikacji Gmail na Androidzie → zakup,dzień 0: klik partner_b → dzień 1: link z aplikacji Gmail → dzień 1: zakup,EXAMPLE-1001,partner_b,ostatni_klik_partnera,partner_b,partner_b
+S18,Partner A → aplikacja Google na Androidzie (nazwa sklepu) → zakup,dzień 0: klik partner_a → dzień 2: aplikacja Google → dzień 2: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a>organic.google
+S19,Partner A → koszyk otwarty z linku Partnera B → zakup,dzień 0: klik partner_a → dzień 1: klik partner_b prosto do koszyka → dzień 1: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a
+S20,Zakup bez żadnego zapisanego wejścia,dzień 0: zakup,EXAMPLE-1001,brak,brak_wejsc,,
+S21,Partner A → zakup → ten sam zakup zgłoszony drugi raz,"dzień 0: klik partner_a → dzień 0: zakup, potem ten sam zakup drugi raz",EXAMPLE-1001,brak,duplikat_zamowienia,,partner_a
+S22,partner_a: klik partnera i zakup,dzień 0: klik partner_a → dzień 1: zakup,EXAMPLE-1001,partner_a,ostatni_klik_partnera,partner_a,partner_a
+S23,partner_a: zakup dzień po oknie atrybucji,dzień 0: klik partner_a → dzień 29: wejście bezpośrednie → dzień 31: zakup,EXAMPLE-1001,brak,okno_partnera_wygaslo,partner_a,partner_a
+S24,partner_a: po partnerze klik w Google Ads,dzień 0: klik partner_a → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,google-ads,partner_a>google-ads
+S25,partner_b: klik partnera i zakup,dzień 0: klik partner_b → dzień 1: zakup,EXAMPLE-1001,partner_b,ostatni_klik_partnera,partner_b,partner_b
+S26,partner_b: zakup dzień po oknie atrybucji,dzień 0: klik partner_b → dzień 29: wejście bezpośrednie → dzień 31: zakup,EXAMPLE-1001,brak,okno_partnera_wygaslo,partner_b,partner_b
+S27,partner_b: po partnerze klik w Google Ads,dzień 0: klik partner_b → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,google-ads,partner_b>google-ads
+S28,partner_c: klik partnera i zakup,dzień 0: klik partner_c → dzień 1: zakup,EXAMPLE-1001,partner_c,ostatni_klik_partnera,partner_c,partner_c
+S29,partner_c: zakup dzień po oknie atrybucji,dzień 0: klik partner_c → dzień 13: wejście bezpośrednie → dzień 15: zakup,EXAMPLE-1001,brak,okno_partnera_wygaslo,partner_c,partner_c
+S30,partner_c: po partnerze klik w Google Ads,dzień 0: klik partner_c → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,google-ads,partner_c>google-ads
+S31,partner_d: klik partnera i zakup,dzień 0: klik partner_d → dzień 1: zakup,EXAMPLE-1001,partner_d,ostatni_klik_partnera,partner_d,partner_d
+S32,partner_d: zakup dzień po oknie atrybucji,dzień 0: klik partner_d → dzień 6: wejście bezpośrednie → dzień 8: zakup,EXAMPLE-1001,brak,okno_partnera_wygaslo,partner_d,partner_d
+S33,partner_d: po partnerze klik w Google Ads,dzień 0: klik partner_d → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,google-ads,partner_d>google-ads
+S34,retargeting_a: klik partnera i zakup,dzień 0: klik retargeting_a → dzień 1: zakup,EXAMPLE-1001,retargeting_a,ostatni_klik_partnera,retargeting_a,retargeting_a
+S35,retargeting_a: zakup dzień po oknie atrybucji,dzień 0: klik retargeting_a → dzień 6: wejście bezpośrednie → dzień 8: zakup,EXAMPLE-1001,brak,okno_partnera_wygaslo,retargeting_a,retargeting_a
+S36,retargeting_a: po partnerze klik w Google Ads,dzień 0: klik retargeting_a → dzień 1: klik Google Ads → dzień 2: zakup,EXAMPLE-1001,brak,ostatni_klik_spoza_partnerow,google-ads,retargeting_a>google-ads

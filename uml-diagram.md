@@ -61,7 +61,7 @@ sequenceDiagram
         T->>C: odczytaj _aff_path, _aff_tx
         C--)T: partner_a, partner_b, ostatnie zamówienie
         alt zamówienie było już zgłoszone
-            T->>T: winner = none, reason = duplicate_transaction
+            T->>T: winner = brak, reason = duplikat_zamowienia
         else nowe zamówienie
             T->>T: ostatnie źródło bez organic, w oknie atrybucji: winner = partner_b
             T->>C: zapisz ID zamówienia w _aff_tx

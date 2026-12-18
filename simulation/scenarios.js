@@ -12,7 +12,7 @@ const journeys = [
     buyDay: 0,
     cookie: 'partner_a',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S02',
@@ -21,7 +21,7 @@ const journeys = [
     buyDay: 2,
     cookie: 'partner_a|partner_b',
     winner: 'partner_b',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S03',
@@ -30,7 +30,7 @@ const journeys = [
     buyDay: 1,
     cookie: 'partner_a|organic.google',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S04',
@@ -39,7 +39,7 @@ const journeys = [
     buyDay: 3,
     cookie: 'partner_a|organic.google',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S05',
@@ -48,7 +48,7 @@ const journeys = [
     buyDay: 0,
     cookie: 'partner_b',
     winner: 'partner_b',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S06',
@@ -56,8 +56,8 @@ const journeys = [
     steps: [{ day: 0, ...partner('partner_a') }, { day: 1, label: 'klik Google Ads', search: '?gclid=abc123', referrer: 'https://www.google.pl/' }],
     buyDay: 1,
     cookie: 'partner_a|google-ads',
-    winner: 'none',
-    reason: 'non_partner_last_click'
+    winner: 'brak',
+    reason: 'ostatni_klik_spoza_partnerow'
   },
   {
     id: 'S07',
@@ -65,8 +65,8 @@ const journeys = [
     steps: [{ day: 0, ...partner('partner_c') }, { day: 4, label: 'newsletter', search: '?utm_source=newsletter&utm_medium=email', referrer: '' }],
     buyDay: 4,
     cookie: 'partner_c|newsletter',
-    winner: 'none',
-    reason: 'non_partner_last_click'
+    winner: 'brak',
+    reason: 'ostatni_klik_spoza_partnerow'
   },
   {
     id: 'S08',
@@ -75,7 +75,7 @@ const journeys = [
     buyDay: 0,
     cookie: 'retargeting_a',
     winner: 'retargeting_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S09',
@@ -83,8 +83,8 @@ const journeys = [
     steps: [{ day: 0, ...partner('partner_a') }, { day: 2, label: 'klik Retargeting B', search: '?utm_source=retargeting_b&utm_medium=display', referrer: '' }],
     buyDay: 2,
     cookie: 'partner_a|retargeting_b',
-    winner: 'none',
-    reason: 'non_partner_last_click'
+    winner: 'brak',
+    reason: 'ostatni_klik_spoza_partnerow'
   },
   {
     id: 'S10',
@@ -92,8 +92,8 @@ const journeys = [
     steps: [{ day: 0, ...partner('partner_d') }, { day: 10, ...direct }],
     buyDay: 10,
     cookie: 'partner_d',
-    winner: 'none',
-    reason: 'partner_window_expired'
+    winner: 'brak',
+    reason: 'okno_partnera_wygaslo'
   },
   {
     id: 'S11',
@@ -102,7 +102,7 @@ const journeys = [
     buyDay: 5,
     cookie: 'partner_a',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S12',
@@ -111,7 +111,7 @@ const journeys = [
     buyDay: 1,
     cookie: 'partner_b',
     winner: 'partner_b',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S13',
@@ -119,8 +119,8 @@ const journeys = [
     steps: [{ day: 0, ...partner('partner_a') }, { day: 2, label: 'artykuł na blogu', search: '', referrer: 'https://some-blog.example/ranking-butow' }],
     buyDay: 2,
     cookie: 'partner_a|some-blog.example',
-    winner: 'none',
-    reason: 'non_partner_last_click'
+    winner: 'brak',
+    reason: 'ostatni_klik_spoza_partnerow'
   },
   {
     id: 'S14',
@@ -129,7 +129,7 @@ const journeys = [
     buyDay: 0,
     cookie: 'comparison-d.example',
     winner: 'partner_d',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S15',
@@ -138,7 +138,7 @@ const journeys = [
     buyDay: 3,
     cookie: 'partner_a|google-ads|partner_a',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S16',
@@ -147,7 +147,7 @@ const journeys = [
     buyDay: 0,
     cookie: 'partner_a',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S17',
@@ -156,7 +156,7 @@ const journeys = [
     buyDay: 1,
     cookie: 'partner_b',
     winner: 'partner_b',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S18',
@@ -165,7 +165,7 @@ const journeys = [
     buyDay: 2,
     cookie: 'partner_a|organic.google',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S19',
@@ -174,7 +174,7 @@ const journeys = [
     buyDay: 1,
     cookie: 'partner_a',
     winner: 'partner_a',
-    reason: 'partner_last_click'
+    reason: 'ostatni_klik_partnera'
   },
   {
     id: 'S20',
@@ -182,8 +182,8 @@ const journeys = [
     steps: [],
     buyDay: 0,
     cookie: '',
-    winner: 'none',
-    reason: 'no_touchpoints'
+    winner: 'brak',
+    reason: 'brak_wejsc'
   },
   {
     id: 'S21',
@@ -192,24 +192,24 @@ const journeys = [
     buyDay: 0,
     buyTwice: true,
     cookie: 'partner_a',
-    winner: 'none',
-    reason: 'duplicate_transaction'
+    winner: 'brak',
+    reason: 'duplikat_zamowienia'
   }
 ];
 
 function partnerScenarios(id, { sources, windowDays }) {
   const click = { day: 0, label: `klik ${id}`, search: `?utm_source=${sources[0]}` };
   return [
-    { name: `${id}: klik partnera i zakup`, steps: [click], buyDay: 1, cookie: sources[0], winner: id, reason: 'partner_last_click' },
+    { name: `${id}: klik partnera i zakup`, steps: [click], buyDay: 1, cookie: sources[0], winner: id, reason: 'ostatni_klik_partnera' },
     {
       name: `${id}: zakup dzień po oknie atrybucji`,
       steps: [click, { ...direct, day: windowDays - 1 }],
-      buyDay: windowDays + 1, cookie: sources[0], winner: 'none', reason: 'partner_window_expired'
+      buyDay: windowDays + 1, cookie: sources[0], winner: 'brak', reason: 'okno_partnera_wygaslo'
     },
     {
       name: `${id}: po partnerze klik w Google Ads`,
       steps: [click, { day: 1, label: 'klik Google Ads', search: '?gclid=test123' }],
-      buyDay: 2, cookie: `${sources[0]}|google-ads`, winner: 'none', reason: 'non_partner_last_click'
+      buyDay: 2, cookie: `${sources[0]}|google-ads`, winner: 'brak', reason: 'ostatni_klik_spoza_partnerow'
     }
   ];
 }

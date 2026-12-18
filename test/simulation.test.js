@@ -26,16 +26,16 @@ test/simulation.test.js
 ┌─ przykład: S02 ───────────────────────────────────────────┐
 │  oczekiwane:  cookie  partner_a|partner_b                 │
 │               winner  partner_b                           │
-│               reason  partner_last_click                  │
+│               reason  ostatni_klik_partnera                  │
 │                                                           │
 │  runScenario(S02) ──► test/harness.js ──► tagi 01, 02, 03 │
 │                                                           │
 │  otrzymane:   cookie  partner_a|partner_b                 │
 │               winner  partner_b                           │
-│               reason  partner_last_click                  │
+│               reason  ostatni_klik_partnera                  │
 └───────────────────────────────────────────────────────────┘
       │  deepEqual: trzy pola naraz
-      ├── takie same ──► ✅ S02: … → partner_b, partner_last_click
+      ├── takie same ──► ✅ S02: … → partner_b, ostatni_klik_partnera
       └── różne      ──► ❌ diff z każdym polem, które się nie zgadza
       │
       ▼

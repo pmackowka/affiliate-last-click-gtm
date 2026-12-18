@@ -81,7 +81,7 @@ test/simulation.test.js, test/attribution.test.js
       │  bierze scenariusz
       ▼
 simulation/scenarios.js
-  „klik Partnera A w dniu 0, zakup w dniu 31, oczekuję: none”
+  „klik Partnera A w dniu 0, zakup w dniu 31, oczekuję: brak”
       │
       ▼
 ┌─ test/harness.js (atrapa przeglądarki) ───────────────┐
@@ -96,8 +96,8 @@ simulation/scenarios.js
 │  dzień 31  zakup            ──► tagi 01, 02, 03       │
 │                                 03: minęło 31 > 30    │
 └───────────────────────────────────────────────────────┘
-      │  winner: none
-      │  reason: partner_window_expired
+      │  winner: brak
+      │  reason: okno_partnera_wygaslo
       ▼
 test porównuje z oczekiwanym wynikiem
       │

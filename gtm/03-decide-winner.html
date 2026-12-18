@@ -17,7 +17,7 @@
   var decision;
 
   if (api.readCookie(document, cfg.txCookieName) === orderKey) { // odświeżenie strony podziękowania
-    decision = { winner: null, reason: 'duplicate_transaction', touch: '' };
+    decision = { winner: null, reason: 'duplikat_zamowienia', touch: '' };
   } else {
     decision = api.decideWinner(path, now, cfg);
     api.writeCookie(document, cfg.txCookieName, orderKey, cfg.cookieMaxAgeDays, cfg, https);
@@ -31,8 +31,8 @@
     event: 'aff_decision',
     aff: {
       order_id: String(rawOrderId),        // 'EXAMPLE-1001'
-      winner: decision.winner || 'none',   // 'partner_b' albo 'none'
-      reason: decision.reason,             // 'partner_last_click', 'partner_window_expired', 'non_partner_last_click', 'only_navigational', 'no_touchpoints', 'duplicate_transaction'
+      winner: decision.winner || 'brak',   // 'partner_b' albo 'brak'
+      reason: decision.reason,             // 'ostatni_klik_partnera', 'okno_partnera_wygaslo', 'ostatni_klik_spoza_partnerow', 'tylko_wyszukiwarki', 'brak_wejsc', 'duplikat_zamowienia'
       touch: decision.touch,               // 'partner_b', 'google-ads' albo ''
       path: api.pathLabel(path),           // 'partner_a>partner_b'
       path_length: path.length             // 2
@@ -50,7 +50,7 @@ GTM: zdarzenie purchase, ad_storage = granted
 │  cookie:   partner_a (16 grudnia), partner_b (17 grudnia) │
 │                                                           │
 │  1. _aff_tx = example-1001?                               │
-│        tak ──► none, duplicate_transaction, koniec        │
+│        tak ──► brak, duplikat_zamowienia, koniec          │
 │        nie ──► zapamiętaj numer i idź dalej               │
 │  2. ostatnie wejście poza wyszukiwarkami: partner_b       │
 │  3. czy to partner z configu?                  tak        │
@@ -60,7 +60,7 @@ GTM: zdarzenie purchase, ad_storage = granted
       │
       ▼
 dataLayer: aff_decision
-  winner: partner_b, reason: partner_last_click
+  winner: partner_b, reason: ostatni_klik_partnera
       │
       ├──► AFF 04b: pixel Partnera B wysyła konwersję
       ├──► AFF 04a: pixel Partnera A milczy
