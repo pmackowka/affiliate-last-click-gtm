@@ -252,3 +252,28 @@
   };
 });
 </script>
+
+<!--
+GTM: Initialization - All Pages (każda strona, przed pozostałymi tagami)
+      │
+      ▼
+┌─ 01-library.html ─────────────────────────────────────────┐
+│  przykład: strona ładuje się z ?utm_source=Partner_B      │
+│                                                           │
+│  1. factory() zwraca obiekt z 14 funkcjami                │
+│  2. w przeglądarce: window.affAttribution = obiekt        │
+│        w Node (testy): module.exports = obiekt            │
+│  3. niczego nie czyta i nie zapisuje (zero cookie)        │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+window.affAttribution: funkcje gotowe, jeszcze nieużyte
+      │
+      ├──► 02-capture-touchpoint.html: classifyLanding({search: '?utm_source=Partner_B'})
+      │             ──► { token: 'partner_b', kind: 'utm' }
+      │             oraz parsePath, prunePath, appendTouch, serializePath,
+      │             readCookie, writeCookie
+      ├──► 03-decide-winner.html: decideWinner, parsePath, pathLabel, readCookie, writeCookie
+      ├──► 05-consent-revoke.html: consentUpdateState, writeCookie
+      └──► test/harness.js: ten sam plik przez module.exports
+-->
