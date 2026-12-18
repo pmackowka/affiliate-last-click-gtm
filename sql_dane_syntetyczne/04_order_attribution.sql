@@ -1,5 +1,5 @@
 -- 04: tabela `04_order_attribution`, czyli wynik atrybucji: do każdego zamówienia z 01 dopisuje partnera, metodę i powód decyzji z GA4 (03).
--- To kopia sql/02_order_attribution.sql z nazwami tego projektu, po zmianie logiki w sql/02 odśwież go. Uruchom po 01 i 03; można go uruchamiać wielokrotnie.
+-- Logika atrybucji, z której powstanie skrypt produkcyjny. Uruchom po 01 i 03; można go uruchamiać wielokrotnie.
 
 DECLARE period_start DATE DEFAULT DATE '2026-09-01';
 DECLARE period_end   DATE DEFAULT DATE '2026-09-30';

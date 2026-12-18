@@ -1,5 +1,5 @@
 -- 05: finalna tabela `05_settlement`, czyli rozliczenie per zamówienie, bez agregacji: dla każdego `order_id` partner, podstawa prowizji, zastosowana stawka i kwota prowizji. Z niej biznes wystawia faktury.
--- Suma jej wierszy po partnerze i walucie daje to, co liczy sql/03_settlement.sql. Uruchom po 02 i 04; można go uruchamiać wielokrotnie.
+-- Uruchom po 02 i 04; można go uruchamiać wielokrotnie.
 
 DECLARE period_start DATE DEFAULT DATE '2026-09-01';
 DECLARE period_end   DATE DEFAULT DATE '2026-09-30';
