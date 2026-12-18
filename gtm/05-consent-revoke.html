@@ -2,23 +2,35 @@
   GTM → Tag „Niestandardowy kod HTML”, nazwa: `AFF 05 - consent revoke`.
   Wyzwalacze: `AFF 02 - DOM Ready` ORAZ `AFF 02 - consent update`.
   Ustawienia zgody: BEZ dodatkowej zgody — tag ma działać właśnie wtedy, gdy ad_storage = denied.
-
-  Po odmowie albo wycofaniu zgody kasuje `_aff_path` i `_aff_tx` (Max-Age=0). Kasowanie nie jest
-  przechowywaniem informacji, więc zgody nie wymaga; zostawienie ciasteczek po wycofaniu — tak.
-
-  Stan zgody czytany z wpisów ['consent', 'update', …] w dataLayer (komenda zgody CMP). Jeśli CMP ustawia zgodę
-  szablonem GTM (bez komend w dataLayer), funkcja zwróci '' i tag nic nie zrobi — sprawdź w podglądzie
-  i w razie potrzeby zastąp warunek zmienną stanu zgody z CMP.
 -->
 <script>
 (function () {
   var api = window.affAttribution;
   var cfg = {{AFF 00 - config}};
   if (!api || !cfg) return;
-  if (api.consentUpdateState(window.dataLayer, 'ad_storage') !== 'denied') return;
+  if (api.consentUpdateState(window.dataLayer, 'ad_storage') !== 'denied') return; // ostatnia komenda ['consent', 'update', …] w dataLayer
 
   var https = location.protocol === 'https:';
-  api.writeCookie(document, cfg.cookieName, '', 0, cfg, https);
-  api.writeCookie(document, cfg.txCookieName, '', 0, cfg, https);
+  api.writeCookie(document, cfg.cookieName, '', 0, cfg, https); // kasuje ścieżkę wejść
+  api.writeCookie(document, cfg.txCookieName, '', 0, cfg, https); // kasuje numer ostatniego zamówienia
 })();
 </script>
+<!--
+GTM: DOM Ready albo zmiana zgody, bez wymaganej zgody
+      │
+      ▼
+┌─ AFF 05 - consent revoke ─────────────────────────────────┐
+│  przykład: klient wycofuje zgodę na stronie sklepu        │
+│  cookie:   _aff_path (partner_a), _aff_tx (example-1001)  │
+│                                                           │
+│  1. ostatni update w dataLayer: ad_storage = denied?      │
+│        nie ──► koniec, cookie zostają                     │
+│        tak ──► idź dalej                                  │
+│  2. writeCookie(_aff_path, Max-Age=0)  ──►  skasowane     │
+│  3. writeCookie(_aff_tx,   Max-Age=0)  ──►  skasowane     │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+cookie po tagu: brak _aff_path i _aff_tx
+(ponowna zgoda na tej samej stronie: tag 02 zapisze wejście od nowa)
+-->
