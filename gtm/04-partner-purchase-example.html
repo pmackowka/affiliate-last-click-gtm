@@ -2,22 +2,39 @@
   GTM → Tag „Niestandardowy kod HTML”, nazwa: `AFF 04a - Partner A - purchase` (analogicznie 04b, 04c… dla kolejnych partnerów).
   Wyzwalacz: `AFF 04 - winner = partner_a` = zdarzenie `aff_decision` + `{{AFF 04 - aff.winner}}` równa się `partner_a`.
   Ustawienia zgody: „Wymagaj dodatkowej zgody” → ad_storage.
-
-  Kod pixela dostarcza sieć — poniżej szkielet z typowymi polami. Trzy decyzje rozliczeniowe
-  warto zapisać tu jawnie, bo wynikają z umowy, nie z dokumentacji sieci:
-    - podstawa prowizji bez kosztu wysyłki,
-    - osobna stawka dla nowego i powracającego klienta (osobny identyfikator zdarzenia w sieci),
-    - ID zamówienia zawsze — sieć deduplikuje po nim i uzgadnia zwroty.
 -->
 <script>
 (function () {
   var s = document.createElement('script');
   s.src = 'https://tracking.partner-a.example/conversion.js';
   s.async = true;
-  s.setAttribute('data-order-id', {{AFF 04 - aff.order_id}});
-  s.setAttribute('data-amount', {{JS - order value net of shipping}});
-  s.setAttribute('data-currency', {{DLV - ecommerce.currency}});
-  s.setAttribute('data-event', {{LT - partner_a event by customer type}});
+  s.setAttribute('data-order-id', {{AFF 04 - aff.order_id}}); // 'EXAMPLE-1001'; sieć deduplikuje po nim i uzgadnia zwroty
+  s.setAttribute('data-amount', {{JS - order value net of shipping}}); // 249.99; kwota bez wysyłki
+  s.setAttribute('data-currency', {{DLV - ecommerce.currency}}); // 'PLN'
+  s.setAttribute('data-event', {{LT - partner_a event by customer type}}); // LT = Lookup Table (tabela przekładowa GTM): flaga nowego klienta ze sklepu → 'sale_new' albo 'sale_returning'
   document.body.appendChild(s);
 })();
 </script>
+<!--
+GTM: zdarzenie aff_decision, aff.winner = partner_a, ad_storage = granted
+      │
+      ▼
+┌─ AFF 04a - Partner A - purchase ──────────────────────────┐
+│  przykład: EXAMPLE-1001, 249.99 PLN, nowy klient          │
+│                                                           │
+│  1. tworzy znacznik script                                │
+│        src: tracking.partner-a.example/conversion.js      │
+│  2. dopisuje parametry                                    │
+│        data-order-id  EXAMPLE-1001                        │
+│        data-amount    249.99                              │
+│        data-currency  PLN                                 │
+│        data-event     sale_new                            │
+│  3. dodaje znacznik do strony                             │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+przeglądarka pobiera skrypt Partnera A, a skrypt wysyła konwersję
+do sieci Partnera A (kod sieci, poza tym repozytorium)
+
+winner = partner_b albo brak ──► ten tag się nie odpala
+-->
