@@ -134,3 +134,16 @@ flowchart LR
 ```
 
 Kolory: 🟩 nasze tagi i SQL, 🟧 skrypt od sieci partnera, 🟦 GTM, GA4 i BigQuery, 🟥 klient i przeglądarka, ⬜ baza transakcyjna.
+
+## Testy i Continuous Integration
+
+Przy każdym pushu do `main` i pull requeście workflow [`ci.yml`](.github/workflows/ci.yml) uruchamia `npm test` na Node 22 i 24 (oba przebiegi muszą przejść). To de facto od nowa przetwarza wszystkie 36 scenariuszy z [`simulation/scenarios.js`](simulation/scenarios.js): każda ścieżka klienta przechodzi przez kod tagów `gtm/01`–`03`, uruchamiany w wirtualnym środowisku przeglądarki ([`test/harness.js`](test/harness.js): moduł `vm` z Node i atrapa ciasteczek, bez prawdziwej przeglądarki). Wynikiem jest lista testów, jeden wiersz na scenariusz:
+
+![Wynik npm test: lista scenariuszy S01–S10 z oczekiwanym zwycięzcą i powodem](docs/img/npm-test.png)
+
+W CI porównujemy dwie rzeczy:
+
+1. Czy wynik każdego scenariusza (ciasteczko, zwycięzca, powód) zgadza się z oczekiwaniem zapisanym w `simulation/scenarios.js`.
+2. Czy plik [`simulation/simulation.csv`](simulation/simulation.csv) zapisany w repozytorium zgadza się z tym, co te same tagi wygenerowały przed chwilą. Rozjazd daje czerwone CI i komunikat „CSV nieaktualny: odpal `npm run simulate`”.
+
+![Plik simulation.csv: scenariusz, ścieżka klienta i wynik (zwycięzca, powód, źródło, ścieżka)](docs/img/simulation-csv.png)
