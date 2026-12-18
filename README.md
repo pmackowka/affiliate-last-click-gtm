@@ -52,7 +52,7 @@ Wynik symulacji ([`simulation/simulation.csv`](simulation/simulation.csv)): ści
 | Partner D → zakup po 10 dniach, okno 7 dni | `brak` | `okno_partnera_wygaslo` | `partner_d` |
 
 - **Debug w przeglądarce:** `dataLayer.filter(e => e.event === 'aff_decision').pop()?.aff`.
-- **BigQuery:** `npm run check:sql` sprawdza `sql/01`–`03` na fikcyjnych zamówieniach; na prawdziwych danych zapytania nie były uruchomione, zrób dry-run.
+- **BigQuery:** skrypty w [`sql_dane_syntetyczne/`](sql_dane_syntetyczne/) działają na fikcyjnych zamówieniach w osobnym projekcie testowym; zapytania produkcyjne na prawdziwych danych nie były uruchomione, zrób dry-run.
 - Symulacja nie sprawdza zgód, triggerów ani tagów `04x` i `06`. Te trzy rzeczy ze zgodą sprawdź w Podglądzie GTM: po odmowie nie ma `_aff_path`, po akceptacji powstaje bez przeładowania, po wycofaniu znika.
 
 ## Ciasteczka
@@ -79,7 +79,7 @@ Wynik symulacji ([`simulation/simulation.csv`](simulation/simulation.csv)): ści
 
 ## Rozliczenie
 
-[`sql/`](sql/): `01` tworzy tabele, `02` przypisuje zamówienia do partnerów, `03` liczy prowizje, `05` to kontrole jakości. Przykład: Partner B wygrał zamówienie za 250 PLN (w tym 20 PLN wysyłki), klient zwrócił 80 PLN, więc prowizja 8% liczy się od 150 PLN i wynosi **12 PLN**. Draft warunków dla partnera: [`umowa-zalacznik-techniczny.md`](docs/contract/umowa-zalacznik-techniczny.md).
+[`sql_dane_syntetyczne/`](sql_dane_syntetyczne/): `01`–`03` tworzą tabele z fikcyjnymi zamówieniami, umowami i zdarzeniami GA4, `04` przypisuje zamówienia do partnerów, `05` liczy prowizję per zamówienie. Przykład: Partner B wygrał zamówienie za 250 PLN (w tym 20 PLN wysyłki), klient zwrócił 80 PLN, więc prowizja 8% liczy się od 150 PLN i wynosi **12 PLN**. Draft warunków dla partnera: [`umowa-zalacznik-techniczny.md`](docs/contract/umowa-zalacznik-techniczny.md).
 
 ## Ograniczenia
 
@@ -118,9 +118,9 @@ flowchart LR
     end
 
     subgraph E3["ETAP 3: po okresie zwrotów, prowizja"]
-        GA["DANE: tabele w BigQuery<br/>eksport z GA4<br/>decyzje z tagu"]:::tool --> S2["SKRYPT SQL w BigQuery<br/>sql/02_order_attribution.sql<br/>łączy decyzje z zamówieniami<br/>i odejmuje zwroty<br/>trigger: ręcznie, po okresie zwrotów"]:::own
+        GA["DANE: tabele w BigQuery<br/>eksport z GA4<br/>decyzje z tagu"]:::tool --> S2["SKRYPT SQL w BigQuery<br/>sql_dane_syntetyczne/04_order_attribution.sql<br/>łączy decyzje z zamówieniami<br/>i odejmuje zwroty<br/>trigger: ręcznie, po okresie zwrotów"]:::own
         BE["BAZA TRANSAKCYJNA<br/>kwoty, kanał, zwroty"]:::ext --> S2
-        S2 --> S3["SKRYPT SQL w BigQuery<br/>sql/03_settlement.sql<br/>prowizja wg stawki z dnia zakupu<br/>z tabeli partner_contracts<br/>trigger: ręcznie, po sql/02"]:::own
+        S2 --> S3["SKRYPT SQL w BigQuery<br/>sql_dane_syntetyczne/05_settlement.sql<br/>prowizja wg stawki z dnia zakupu<br/>z tabeli partner_contracts<br/>trigger: ręcznie, po skrypcie 04"]:::own
     end
 
     CK -->|odczyt ścieżki| T3
