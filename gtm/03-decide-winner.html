@@ -2,18 +2,13 @@
   GTM → Tag „Niestandardowy kod HTML”, nazwa: `AFF 03 - decide winner`.
   Wyzwalacz: `AFF 03 - purchase` (zdarzenie niestandardowe `purchase`).
   Ustawienia zgody: „Wymagaj dodatkowej zgody” → ad_storage.
-
-  Tag nie wysyła niczego do partnerów. Rozstrzyga, kto wygrał, i wypycha wynik do dataLayer
-  jako zdarzenie `aff_decision`. Pixele partnerów (AFF 04x) nasłuchują na to zdarzenie z warunkiem na zwycięzcę,
-  a AFF 06 przekazuje każdą decyzję do GA4 (`affiliate_attribution`).
 -->
 <script>
 (function () {
   var api = window.affAttribution;
   var cfg = {{AFF 00 - config}};
   var rawOrderId = {{DLV - ecommerce.transaction_id}};
-  // Surowe ID idzie do dataLayer (łączenie z backendem w BigQuery), znormalizowane — tylko do ciasteczka.
-  var orderKey = api ? api.sanitizeToken(rawOrderId) : '';
+  var orderKey = rawOrderId === null || rawOrderId === undefined ? '' : encodeURIComponent(String(rawOrderId).toLowerCase()); // całe ID, bez skracania
   if (!api || !cfg || !orderKey) return;
 
   var https = location.protocol === 'https:';
@@ -21,9 +16,7 @@
   var path = api.parsePath(api.readCookie(document, cfg.cookieName));
   var decision;
 
-  // Odświeżenie strony podziękowania albo powrót z bramki płatności pushuje `purchase` drugi raz.
-  // Zamiast blokować wybrane referrery, pamiętamy ostatnie zgłoszone zamówienie.
-  if (api.readCookie(document, cfg.txCookieName) === orderKey) {
+  if (api.readCookie(document, cfg.txCookieName) === orderKey) { // odświeżenie strony podziękowania
     decision = { winner: null, reason: 'duplicate_transaction', touch: '' };
   } else {
     decision = api.decideWinner(path, now, cfg);
@@ -37,13 +30,39 @@
   window.dataLayer.push({
     event: 'aff_decision',
     aff: {
-      order_id: String(rawOrderId),
-      winner: decision.winner || 'none',
-      reason: decision.reason,
-      touch: decision.touch,
-      path: api.pathLabel(path),
-      path_length: path.length
+      order_id: String(rawOrderId),        // 'EXAMPLE-1001'
+      winner: decision.winner || 'none',   // 'partner_b' albo 'none'
+      reason: decision.reason,             // 'partner_last_click', 'partner_window_expired', 'non_partner_last_click', 'only_navigational', 'no_touchpoints', 'duplicate_transaction'
+      touch: decision.touch,               // 'partner_b', 'google-ads' albo ''
+      path: api.pathLabel(path),           // 'partner_a>partner_b'
+      path_length: path.length             // 2
     }
   });
 })();
 </script>
+
+<!--
+GTM: zdarzenie purchase, ad_storage = granted
+      │
+      ▼
+┌─ AFF 03 - decide winner ──────────────────────────────────┐
+│  przykład: zamówienie EXAMPLE-1001, 17 grudnia            │
+│  cookie:   partner_a (16 grudnia), partner_b (17 grudnia) │
+│                                                           │
+│  1. _aff_tx = example-1001?                               │
+│        tak ──► none, duplicate_transaction, koniec        │
+│        nie ──► zapamiętaj numer i idź dalej               │
+│  2. ostatnie wejście poza wyszukiwarkami: partner_b       │
+│  3. czy to partner z configu?                  tak        │
+│  4. czy kliknięcie mieści się w oknie 30 dni?  tak        │
+│  5. clearPathOnPurchase: false ──► ścieżka zostaje        │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+dataLayer: aff_decision
+  winner: partner_b, reason: partner_last_click
+      │
+      ├──► AFF 04b: pixel Partnera B wysyła konwersję
+      ├──► AFF 04a: pixel Partnera A milczy
+      └──► AFF 06:  GA4 affiliate_attribution
+-->
