@@ -15,7 +15,22 @@
 3. **Zgoda marketingowa** — zgoda Klienta w narzędziu zgód Sklepu na przechowywanie informacji
    na urządzeniu w celach marketingowych, w tym rozliczeń z partnerami.
 4. **Decyzja atrybucji** — zapis Sklepu przy złożeniu Zamówienia przez Klienta ze Zgodą
-   marketingową, wskazujący partnera z §3 albo brak partnera.
+   marketingową, wskazujący partnera z §3 albo `brak` (żadnego partnera).
+5. **Powód przypisania** — jedna z poniższych wartości zapisywanych w Decyzji atrybucji, w brzmieniu
+   jak niżej (po polsku, bez polskich znaków):
+   - `ostatni_klik_partnera` — ostatnim wejściem z zewnątrz było Kliknięcie partnera w oknie;
+     Zamówienie przypisane temu partnerowi,
+   - `okno_partnera_wygaslo` — ostatnim wejściem z zewnątrz było Kliknięcie partnera po upływie
+     okna; `brak` partnera,
+   - `ostatni_klik_spoza_partnerow` — ostatnim wejściem z zewnątrz było wejście z innego kanału
+     lub witryny, niebędące Kliknięciem żadnego partnera; `brak` partnera,
+   - `tylko_wyszukiwarki` — w zapisanej ścieżce są wyłącznie wejścia z bezpłatnych wyników
+     wyszukiwarek; `brak` partnera,
+   - `brak_wejsc` — Sklep nie zapisał żadnego wejścia z zewnątrz; `brak` partnera,
+   - `duplikat_zamowienia` — powtórne przesłanie tego samego Zamówienia (np. odświeżenie strony);
+     nie jest odrębną Decyzją i nie trafia do Raportu.
+
+   Zamówienie bez Decyzji atrybucji (bez Zgody marketingowej) nie ma Powodu przypisania.
 
 ## §2. Oznaczanie ruchu i zakazy
 
@@ -33,7 +48,8 @@
 
 1. Zamówienie przypisuje się Partnerowi, jeśli ostatnim wejściem z zewnątrz przed Zamówieniem
    było jego Kliknięcie, od którego nie upłynęło `[30]` × 24 godziny (model ostatniego
-   kliknięcia, wyłącznie *post-click*).
+   kliknięcia, wyłącznie *post-click*). Okno nie może być dłuższe niż okres, przez który Sklep
+   przechowuje informację o Kliknięciu (obecnie 30 dni).
 2. Jeśli ostatnim wejściem z zewnątrz było Kliknięcie innego partnera, wejście z innego kanału
    (reklamy płatne i newsletter Sklepu, inne witryny) albo Kliknięcie Partnera po upływie okna —
    Zamówienie nie jest przypisywane Partnerowi ani żadnemu wcześniejszemu partnerowi.
@@ -41,8 +57,9 @@
    zakładka), przejścia w obrębie domen Sklepu, bezpłatne wyniki wyszukiwarek, powroty z
    operatorów płatności, banków i poczty elektronicznej z listy Sklepu oraz wejścia na strony
    koszyka, płatności i potwierdzenia Zamówienia. Sklep udostępnia listę na żądanie Partnera.
-4. Kolejne Zamówienie tego samego Klienta w oknie, bez nowego Kliknięcia, przypisuje się
-   Partnerowi na tych samych zasadach. Zasada jest jednakowa dla wszystkich partnerów Sklepu.
+4. Kolejne Zamówienie tego samego Klienta w oknie, bez nowego Kliknięcia: `[przypisuje się
+   Partnerowi na tych samych zasadach / wymaga nowego Kliknięcia Partnera]`. Sklep wybiera wariant
+   dla każdego partnera osobno, więc zasada może się różnić między partnerami.
 5. Jedno Zamówienie może zostać przypisane najwyżej jednemu partnerowi. Kod rabatowy, także
    udostępniony Partnerowi, nie jest podstawą przypisania.
 
@@ -65,8 +82,8 @@
    Klienta]`, ocenianego na chwilę Zamówienia).
 3. Okresem rozliczeniowym jest miesiąc według daty Zamówienia. Sklep przekazuje Raport do
    `[10.]` dnia `[drugiego]` miesiąca po okresie (po upływie terminu zwrotów). Raport zawiera dla
-   każdego Zamówienia: ID, datę, Podstawę prowizji i jej walutę, typ Klienta i powód
-   przypisania. Sumy Podstawy prowizji i prowizji Raport podaje osobno dla każdej waluty.
+   każdego Zamówienia: ID, datę, Podstawę prowizji i jej walutę, typ Klienta i Powód
+   przypisania (§1 ust. 5). Sumy Podstawy prowizji i prowizji Raport podaje osobno dla każdej waluty.
 4. Raport sporządza się według §3–§5 na podstawie danych Sklepu. Brak reklamacji w terminie z §8
    oznacza akceptację Raportu jako podstawy faktury.
 
