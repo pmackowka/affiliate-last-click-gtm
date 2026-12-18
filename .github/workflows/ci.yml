@@ -1,5 +1,3 @@
-# Testy jednostkowe tagów GTM przy każdym pushu i PR.
-# Projekt nie ma zależności npm, więc wystarczy sam Node i `npm test`.
 name: CI
 
 on:
@@ -13,10 +11,13 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node-version: [22, 24] # 22 = minimum z engines w package.json, 24 = wersja używana lokalnie
     steps:
-      - uses: actions/checkout@v5
-      # Node 24: package.json wymaga >= 20, a Node 20 jest wycofywany na runnerach.
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
       - run: npm test
+
