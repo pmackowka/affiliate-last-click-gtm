@@ -79,14 +79,14 @@ sequenceDiagram
 
     Note over K,A: Etap 3: po okresie zwrotów, prowizja
 
-    A->>S: uruchom sql/02_order_attribution.sql
+    A->>S: uruchom sql_dane_syntetyczne/04_order_attribution.sql
     S->>BQ: odczytaj decyzję dla zamówienia
     BQ--)S: winner = partner_b
     S->>BE: odczytaj zamówienie i zwroty
     BE--)S: 250 PLN, wysyłka 20 PLN, zwrot 80 PLN
     S->>S: podstawa = 250 - 20 - 80 = 150 PLN
     S--)A: zamówienie przypisane do partner_b, podstawa 150 PLN
-    A->>S: uruchom sql/03_settlement.sql
+    A->>S: uruchom sql_dane_syntetyczne/05_settlement.sql
     S->>BQ: odczytaj stawkę z partner_contracts na dzień zakupu
     BQ--)S: 8%
     S->>S: prowizja = 150 × 8% = 12 PLN
