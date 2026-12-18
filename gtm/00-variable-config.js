@@ -61,3 +61,29 @@ function () {
     // ============================================================================================
   };
 }
+
+/*
+GTM albo test: odczyt {{AFF 00 - config}} w kodzie pliku (GTM), albo loadConfig() w test/harness.js (testy)
+      │
+      ▼
+┌─ 00-variable-config.js ───────────────────────────────────┐
+│  przykład: zakup po 10 dniach od kliknięcia partner_d     │
+│                                                           │
+│  1. funkcja wykonuje się i zwraca obiekt cfg              │
+│  2. niczego nie czyta ze strony i nie zapisuje cookie     │
+│  3. cfg.partners.partner_d = {                            │
+│       sources: ['partner_d', 'comparison-d.example'],     │
+│       windowDays: 7, clearPathOnPurchase: false }         │
+└───────────────────────────────────────────────────────────┘
+      │
+      ▼
+obiekt cfg: partnerzy, okna, hosty sklepu i bramek, nazwy cookie
+      │
+      ├──► 01-library.html: dostaje cfg jako argument funkcji
+      │             classifyLanding, decideWinner, prunePath, appendTouch, writeCookie
+      │             decideWinner: 10 dni > windowDays 7 ──► okno_partnera_wygaslo
+      ├──► 02-capture-touchpoint.html: cookieName, cookieMaxAgeDays
+      ├──► 03-decide-winner.html: partners, cookieName, txCookieName, cookieMaxAgeDays
+      ├──► 05-consent-revoke.html: cookieName, txCookieName
+      └──► test/harness.js i simulation/simulate.js: ten sam plik, scenariusze z simulation/scenarios.js
+*/
