@@ -4,6 +4,19 @@
 DECLARE period_start DATE DEFAULT DATE '2026-09-01';
 DECLARE period_end   DATE DEFAULT DATE '2026-09-30';
 
+-- Każde przypisane zamówienie musi mieć dokładnie jedną stawkę: zakładka dat w 02 podwoiłaby prowizję, a luka usunęłaby zamówienie z wyniku.
+ASSERT NOT EXISTS (
+  SELECT a.order_id
+  FROM `ab-test-sandbox.affiliate_syntetyczny.04_order_attribution` a
+  LEFT JOIN `ab-test-sandbox.affiliate_syntetyczny.02_partner_contracts` k
+    ON k.partner_id = a.partner_id
+   AND a.order_date BETWEEN k.valid_from AND IFNULL(k.valid_to, DATE '9999-12-31')
+  WHERE a.order_date BETWEEN period_start AND period_end
+    AND a.method = 'cookie_last_click'
+  GROUP BY a.order_id
+  HAVING COUNT(k.partner_id) != 1
+) AS 'Zamówienie bez dokładnie jednej stawki w 02_partner_contracts: sprawdź daty valid_from i valid_to';
+
 CREATE SCHEMA IF NOT EXISTS `ab-test-sandbox.affiliate_syntetyczny` OPTIONS (location = 'US');
 
 DROP TABLE IF EXISTS `ab-test-sandbox.affiliate_syntetyczny.05_settlement`;
