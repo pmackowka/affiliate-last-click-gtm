@@ -43,7 +43,7 @@ orders AS (
     revenue - shipping - IFNULL(returned_amount, 0) AS commission_base
   FROM `ab-test-sandbox.affiliate_syntetyczny.01_oltp_orders`
   WHERE DATE(order_ts, tz) BETWEEN period_start AND period_end
-    AND status != 'cancelled'
+    AND status IN ('paid', 'partially_returned', 'returned') -- anulowane i nieopłacone nie wchodzą do rozliczenia (§5 ust. 1 załącznika); nowy, nieznany status też odpada, dopóki go tu nie dopiszesz
 )
 
 SELECT

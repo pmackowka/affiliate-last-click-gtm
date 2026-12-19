@@ -25,7 +25,8 @@ SELECT * FROM UNNEST([
   ('EXAMPLE-1017', TIMESTAMP '2026-09-18 11:46:00+00', 'partner_a', 'ostatni_klik_partnera', 'partner_a', 'partner_a', 'USER-1017'),
   ('EXAMPLE-1017', TIMESTAMP '2026-09-18 11:56:00+00', 'brak', 'duplikat_zamowienia', '', 'partner_a', 'USER-1017'),
   ('EXAMPLE-1018', TIMESTAMP '2026-09-22 14:01:00+00', 'brak', 'ostatni_klik_spoza_partnerow', 'newsletter', 'partner_b>newsletter', 'USER-1018'),
-  ('EXAMPLE-1019', TIMESTAMP '2026-09-24 10:31:00+00', 'partner_a', 'ostatni_klik_partnera', 'partner_a', 'google-ads>partner_a', 'USER-1019')
+  ('EXAMPLE-1019', TIMESTAMP '2026-09-24 10:31:00+00', 'partner_a', 'ostatni_klik_partnera', 'partner_a', 'google-ads>partner_a', 'USER-1019'),
+  ('EXAMPLE-1020', TIMESTAMP '2026-09-25 12:01:00+00', 'partner_b', 'ostatni_klik_partnera', 'partner_b', 'partner_b', 'USER-1020')
 ]);
 
 CREATE OR REPLACE TEMP TABLE zdarzenia AS

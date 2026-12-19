@@ -24,7 +24,8 @@ SELECT * FROM UNNEST([
   ('EXAMPLE-1016', TIMESTAMP '2026-09-17 17:25:00+00', 120.00, 10.00, 'PLN', FALSE, 'web', 'returned', 110.00),
   ('EXAMPLE-1017', TIMESTAMP '2026-09-18 11:45:00+00', 80.00, 0.00, 'PLN', TRUE, 'web', 'paid', NULL),
   ('EXAMPLE-1018', TIMESTAMP '2026-09-22 14:00:00+00', 210.00, 10.00, 'PLN', FALSE, 'web', 'paid', NULL),
-  ('EXAMPLE-1019', TIMESTAMP '2026-09-24 10:30:00+00', 175.00, 10.00, 'PLN', TRUE, 'web', 'paid', NULL)
+  ('EXAMPLE-1019', TIMESTAMP '2026-09-24 10:30:00+00', 175.00, 10.00, 'PLN', TRUE, 'web', 'paid', NULL),
+  ('EXAMPLE-1020', TIMESTAMP '2026-09-25 12:00:00+00', 130.00, 10.00, 'PLN', FALSE, 'web', 'unpaid', NULL)
 ]);
 
 SELECT * FROM `ab-test-sandbox.affiliate_syntetyczny.01_oltp_orders` ORDER BY order_id;
