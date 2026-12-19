@@ -8,7 +8,7 @@
   var api = window.affAttribution;
   var cfg = {{AFF 00 - config}};
   if (!api || !cfg) return;
-  if (window.__affTouchCaptured && api.readCookie(document, cfg.cookieName)) return; // raz na stronę, chyba że tag 05 skasował cookie
+  if (window.__affTouchCaptured && (window.__affPathCleared || api.readCookie(document, cfg.cookieName))) return; // raz na stronę, chyba że tag 05 skasował cookie; po zakupie z clearPathOnPurchase ścieżka zostaje skasowana
   window.__affTouchCaptured = true;
 
   var touch = api.classifyLanding({ pathname: location.pathname, search: location.search, referrer: document.referrer }, cfg);

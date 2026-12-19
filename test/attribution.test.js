@@ -199,6 +199,17 @@ test('tag 02 zapisuje wejście ponownie, gdy po wycofaniu zgody klient zgodzi si
   assert.match(b.jar.get('_aff_path'), /^partner_a~/);
 });
 
+test('po zakupie z clearPathOnPurchase tag 02 nie odtwarza ścieżki z adresu tej samej strony', () => {
+  const b = browser('?utm_source=retargeting_a');
+  b.run('gtm/02-capture-touchpoint.html');
+  b.context.__orderId = 'EXAMPLE-1';
+  b.run('gtm/03-decide-winner.html');
+  assert.equal(b.context.dataLayer.at(-1).aff.winner, 'retargeting_a');
+  assert.equal(b.jar.has('_aff_path'), false);
+  b.run('gtm/02-capture-touchpoint.html'); // kolejny event zgody na tej samej stronie
+  assert.equal(b.jar.has('_aff_path'), false);
+});
+
 test('tag 03 odróżnia zamówienia o długich ID różniących się końcówką', () => {
   const b = browser();
   b.jar.set('_aff_path', 'partner_a~' + Math.floor(Date.now() / 1000).toString(36));

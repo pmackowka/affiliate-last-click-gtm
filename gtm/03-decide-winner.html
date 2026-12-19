@@ -27,6 +27,7 @@
     api.writeCookie(document, cfg.txCookieName, seen.slice(-5).join('|'), cfg.cookieMaxAgeDays, cfg, https); // pamięta 5 ostatnich zamówień
     if (decision.winner && cfg.partners[decision.winner].clearPathOnPurchase) {
       api.writeCookie(document, cfg.cookieName, '', 0, cfg, https);
+      window.__affPathCleared = true; // tag 02 nie odtworzy ścieżki z adresu tej strony
     }
   }
 
