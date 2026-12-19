@@ -24,6 +24,13 @@ test('wejście z własnej domeny i subdomeny nie jest źródłem', () => {
   assert.equal(api.classifyLanding({ search: '', referrer: 'https://m.example-shop.pl/' }, cfg), null);
 });
 
+test('link wewnętrzny z utm_source albo gclid nie jest nowym źródłem', () => {
+  assert.equal(api.classifyLanding({ search: '?utm_source=partner_b', referrer: 'https://example-shop.pl/oferta' }, cfg), null);
+  assert.equal(api.classifyLanding({ search: '?gclid=1', referrer: 'https://m.example-shop.pl/' }, cfg), null);
+  assert.deepEqual(api.classifyLanding({ search: '?utm_source=partner_b', referrer: 'https://partner-b.example/' }, cfg),
+    { token: 'partner_b', kind: 'utm' });
+});
+
 test('wartość z ; , i spacjami nie psuje ciasteczka', () => {
   assert.equal(api.sanitizeToken('Partner A; evil=1, x'), 'partner-a-evil-1-x');
   assert.equal(api.sanitizeToken('x'.repeat(100)).length, 32);

@@ -87,6 +87,8 @@
 
   function classifyLanding(input, cfg) {
     if (matchesAny(input.pathname || '', cfg.noCapturePaths)) return null;
+    var host = hostOf(input.referrer);
+    if (host && isOwnHost(host, cfg.ownHosts)) return null; // link wewnętrzny, także z utm_source: nie jest nowym wejściem (§3 ust. 3 umowy)
     var search = input.search;
     var utm = sanitizeToken(queryParam(search, 'utm_source'));
     if (utm) return { token: utm, kind: 'utm' };
@@ -98,8 +100,7 @@
       }
     }
 
-    var host = hostOf(input.referrer);
-    if (!host || isOwnHost(host, cfg.ownHosts)) return null;
+    if (!host) return null;
     if (matchesAny(host, cfg.passThroughHosts)) return null;
 
     var nav = cfg.navigational || [];
