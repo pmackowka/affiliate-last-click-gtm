@@ -36,6 +36,13 @@ test('ciasteczko nie rośnie bez limitu', () => {
   assert.ok(api.serializePath(p).length < 500);
 });
 
+test('naprzemienne wejścia z wyszukiwarek nie wypychają partnera ze ścieżki', () => {
+  let p = api.appendTouch([], 'partner_a', T0, cfg);
+  for (let i = 1; i <= 20; i++) p = api.appendTouch(p, i % 2 ? 'organic.google' : 'organic.bing', T0 + i * 60, cfg);
+  assert.deepEqual(p.map((tp) => tp.t), ['partner_a', 'organic.bing']);
+  assert.equal(api.decideWinner(p, T0 + DAY, cfg).winner, 'partner_a');
+});
+
 test('wejścia starsze niż czas życia ciasteczka wypadają przy dopisaniu', () => {
   let p = api.appendTouch([], 'partner_a', T0, cfg);
   p = api.appendTouch(p, 'partner_b', T0 + (cfg.cookieMaxAgeDays + 1) * DAY, cfg);

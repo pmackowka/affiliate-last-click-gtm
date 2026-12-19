@@ -144,7 +144,8 @@
   function appendTouch(path, token, now, cfg) {
     var out = prunePath(path, now, cfg);
     var last = out[out.length - 1];
-    if (last && last.t === token) {
+    var bothNavigational = last && isNavigationalToken(last.t, cfg) && isNavigationalToken(token, cfg); // kolejne wejścia z wyszukiwarek zlewają się w jedno, żeby nie wypchnąć partnera z limitu
+    if (last && (last.t === token || bothNavigational)) {
       out[out.length - 1] = { t: token, ts: now };
     } else {
       out.push({ t: token, ts: now });
