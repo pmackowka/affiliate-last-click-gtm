@@ -51,11 +51,14 @@ Sekwencja testowa (incognito, adres `pmdata.pl/?utm_source=partner_a`):
 gtag('consent', 'update', { ad_storage: 'granted' }); dataLayer.push({ event: 'cookie_consent_update' })
 // 2. zakup → tag 03 wysyła do dataLayer aff_decision
 dataLayer.push({ event: 'purchase', ecommerce: { transaction_id: 'TEST-1' } })
-// 3. podgląd stanu
+// 3. drugie zamówienie, potem ponownie pierwsze → duplikat starszego zamówienia
+dataLayer.push({ event: 'purchase', ecommerce: { transaction_id: 'TEST-2' } })
+dataLayer.push({ event: 'purchase', ecommerce: { transaction_id: 'TEST-1' } })
+// 4. podgląd stanu
 document.cookie; dataLayer.filter(e => e.event === 'aff_decision'); window.affAttribution
 ```
 
-Oczekiwany wynik: `aff_decision` z `winner: 'partner_a'`, a drugi `purchase` z tym samym ID daje `duplikat_zamowienia`. Tag 04a ładuje skrypt z nieistniejącej domeny przykładowej, a tag 06 ma zastępcze Measurement ID, więc błędy sieci dla nich są normalne.
+Oczekiwany wynik: `aff_decision` z `winner: 'partner_a'` dla `TEST-1` i `TEST-2`, a powtórny `purchase` z `TEST-1` (także po `TEST-2`) daje `duplikat_zamowienia`. Tag 04a ładuje skrypt z nieistniejącej domeny przykładowej, a tag 06 ma zastępcze Measurement ID, więc błędy sieci dla nich są normalne.
 
 ## Następna iteracja
 
