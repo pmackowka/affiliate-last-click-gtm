@@ -60,7 +60,7 @@ Wynik symulacji ([`simulation/simulation.csv`](simulation/simulation.csv)): ści
 | Cookie | Kto tworzy | Jak długo żyje | Przykładowa wartość | Po co (co przechowuje) |
 |---|---|---|---|---|
 | `_aff_path` | `AFF 02 - capture touchpoint`, `AFF 03` czyta, `AFF 05` kasuje | 30 dni od ostatniego zapisu, w Safari 7 | `partner_a~tq4k2o\|partner_b~tq6x1d` | do 10 ostatnich źródeł wejścia, każde z czasem |
-| `_aff_tx` | `AFF 03 - decide winner`, `AFF 05` kasuje | 30 dni | `example-1001` | numer ostatniego zamówienia, żeby odświeżenie strony nie dało drugiej prowizji |
+| `_aff_tx` | `AFF 03 - decide winner`, `AFF 05` kasuje | 30 dni | `example-1001\|example-1002` | numery 5 ostatnich zamówień, żeby odświeżenie strony (także starszego zamówienia) nie dało drugiej prowizji |
 
 ## Wdrożenie zmian
 

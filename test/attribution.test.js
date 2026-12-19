@@ -196,6 +196,27 @@ test('tag 03 odróżnia zamówienia o długich ID różniących się końcówką
   assert.deepEqual(reasons, ['ostatni_klik_partnera', 'ostatni_klik_partnera', 'duplikat_zamowienia']);
 });
 
+test('tag 03 rozpoznaje duplikat także starszego zamówienia, nie tylko ostatniego', () => {
+  const b = browser();
+  b.jar.set('_aff_path', 'partner_a~' + Math.floor(Date.now() / 1000).toString(36));
+  const reasons = ['EXAMPLE-1', 'EXAMPLE-2', 'EXAMPLE-1', 'EXAMPLE-2'].map((id) => {
+    b.context.__orderId = id;
+    b.run('gtm/03-decide-winner.html');
+    return b.context.dataLayer.at(-1).aff.reason;
+  });
+  assert.deepEqual(reasons, ['ostatni_klik_partnera', 'ostatni_klik_partnera', 'duplikat_zamowienia', 'duplikat_zamowienia']);
+});
+
+test('tag 03 pamięta tylko 5 ostatnich zamówień', () => {
+  const b = browser();
+  for (let i = 1; i <= 6; i++) {
+    b.context.__orderId = `EXAMPLE-${i}`;
+    b.run('gtm/03-decide-winner.html');
+  }
+  assert.equal(b.jar.get('_aff_tx').split('|').length, 5);
+  assert.ok(!b.jar.get('_aff_tx').includes('example-1|'));
+});
+
 /*
 TERMINAL: npm test
       │

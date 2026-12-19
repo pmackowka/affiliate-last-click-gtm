@@ -59,12 +59,12 @@ sequenceDiagram
     opt ad_storage = granted
         G->>T: uruchom gtm/03-decide-winner.html
         T->>C: odczytaj _aff_path, _aff_tx
-        C--)T: partner_a, partner_b, ostatnie zamówienie
+        C--)T: partner_a, partner_b, ostatnie zamówienia
         alt zamówienie było już zgłoszone
             T->>T: winner = brak, reason = duplikat_zamowienia
         else nowe zamówienie
             T->>T: ostatnie źródło bez organic, w oknie atrybucji: winner = partner_b
-            T->>C: zapisz ID zamówienia w _aff_tx
+            T->>C: dopisz ID zamówienia do _aff_tx (5 ostatnich)
         end
         T-)W: dataLayer.push aff_decision (winner, reason, touch, path)
         W-)G: aff_decision

@@ -16,11 +16,15 @@
   var path = api.parsePath(api.readCookie(document, cfg.cookieName));
   var decision;
 
-  if (api.readCookie(document, cfg.txCookieName) === orderKey) { // odświeżenie strony podziękowania
+  var seenValue = api.readCookie(document, cfg.txCookieName);
+  var seen = seenValue ? seenValue.split('|') : []; // numery ostatnich zamówień, | nie występuje w encodeURIComponent
+
+  if (seen.indexOf(orderKey) >= 0) { // odświeżenie strony podziękowania, także starszego zamówienia
     decision = { winner: null, reason: 'duplikat_zamowienia', touch: '' };
   } else {
     decision = api.decideWinner(path, now, cfg);
-    api.writeCookie(document, cfg.txCookieName, orderKey, cfg.cookieMaxAgeDays, cfg, https);
+    seen.push(orderKey);
+    api.writeCookie(document, cfg.txCookieName, seen.slice(-5).join('|'), cfg.cookieMaxAgeDays, cfg, https); // pamięta 5 ostatnich zamówień
     if (decision.winner && cfg.partners[decision.winner].clearPathOnPurchase) {
       api.writeCookie(document, cfg.cookieName, '', 0, cfg, https);
     }
@@ -49,9 +53,9 @@ GTM: zdarzenie purchase, ad_storage = granted
 │  przykład: zamówienie EXAMPLE-1001, 17 grudnia            │
 │  cookie:   partner_a (16 grudnia), partner_b (17 grudnia) │
 │                                                           │
-│  1. _aff_tx = example-1001?                               │
+│  1. example-1001 jest wśród numerów w _aff_tx?            │
 │        tak ──► brak, duplikat_zamowienia, koniec          │
-│        nie ──► zapamiętaj numer i idź dalej               │
+│        nie ──► dopisz numer (zostaje 5 ostatnich), dalej  │
 │  2. ostatnie wejście poza wyszukiwarkami: partner_b       │
 │  3. czy to partner z configu?                  tak        │
 │  4. czy kliknięcie mieści się w oknie 30 dni?  tak        │

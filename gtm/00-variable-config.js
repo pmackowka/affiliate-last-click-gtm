@@ -28,7 +28,7 @@ function () {
     // 2. TEGO ZWYKLE NIE RUSZASZ: ustawienia mechanizmu
     // ============================================================================================
     cookieName: '_aff_path', // nazwa cookie ze ścieżką wejść, np. _aff_path=partner_a~tq4k2o|partner_b~tq6x1d (źródło~czas kliknięcia)
-    txCookieName: '_aff_tx', // nazwa cookie z numerem ostatniego zamówienia, np. _aff_tx=example-1001 
+    txCookieName: '_aff_tx', // nazwa cookie z numerami 5 ostatnich zamówień, np. _aff_tx=example-1001|example-1002
     maxTouchpoints: 10,
     clickIds: {
       gclid: 'google-ads',
